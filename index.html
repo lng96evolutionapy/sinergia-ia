@@ -93,6 +93,11 @@ textarea{min-height:120px;resize:vertical}
 .propio .btn{margin:0}
 .tag.uso{border-color:rgba(34,216,245,.5);color:var(--cyan)}
 .pago{display:inline-block;font-size:.8rem;padding:4px 12px;border-radius:999px;border:1px solid rgba(250,204,21,.5);color:#facc15;margin-bottom:14px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px;margin:0 auto}
+.cta .btn{margin:0;white-space:nowrap;flex:1 1 240px;max-width:290px;text-align:center;display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box}
+@media(max-width:640px){.cta{flex-direction:column;align-items:stretch;max-width:340px}.cta .btn{max-width:none;flex:none;width:100%}}
+.wa-float,.chat-float{transition:opacity .25s,transform .25s}
+body.cta-vis .wa-float,body.cta-vis .chat-float{opacity:0;pointer-events:none;transform:scale(.8)}
 footer{text-align:center;color:var(--muted);padding:40px 6vw;border-top:1px solid var(--line);font-size:.88rem}
 footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.06em}
 .menu-btn{display:none}
@@ -158,11 +163,11 @@ section{scroll-margin-top:80px}
   <img class="logo" src="assets/logo-web.png" alt="Sinergia IA: cerebro con un bucle infinito de conexiones de luz">
   <h1>¿Tenés una idea de app o una startup? La convertimos en realidad con <em>IA</em></h1>
   <p>Te ayudamos a validar tu idea, planificarla y desarrollarla, desde el primer boceto hasta el lanzamiento.</p>
-  <a class="btn btn-main" href="#contacto" onclick="setTipo('Tengo una idea de app')">Enviar mi idea</a>
-  <a class="btn btn-ghost" href="#contacto" onclick="setTipo('Solicitar cita')">Pedir una cita</a>
-  <br>
-  <a class="btn btn-wa" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener">Chatear por WhatsApp · 351 676 0000</a>
-  <button class="btn btn-chat" type="button" onclick="abrirChat()">Chatear acá, sin WhatsApp</button>
+  <div class="cta">
+    <a class="btn btn-wa" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener">WhatsApp · 351 676 0000</a>
+    <button class="btn btn-chat" type="button" onclick="abrirChat()">Chatear acá, sin WhatsApp</button>
+    <a class="btn btn-ghost" href="#contacto" onclick="setTipo('Solicitar cita')">Pedir una cita</a>
+  </div>
 </div>
 
 <section id="servicios">
@@ -499,6 +504,11 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
   },{rootMargin:'-120px 0px -60% 0px',threshold:0});
   secs.forEach(sc=>obs.observe(sc));
 })();
+</script>
+<script>
+// Los botones flotantes se esconden mientras se ven los botones de arriba, para que no se tapen.
+(function(){const c=document.querySelector('.cta');if(!c||!('IntersectionObserver' in window))return;
+new IntersectionObserver(e=>document.body.classList.toggle('cta-vis',e[0].isIntersecting)).observe(c);})();
 </script>
 </body>
 </html>
