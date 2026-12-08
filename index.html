@@ -95,6 +95,8 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
 .msg.yo{background:linear-gradient(90deg,rgba(34,216,245,.25),rgba(139,92,246,.3));align-self:flex-end;border-bottom-right-radius:4px}
 .msg.info{align-self:center;background:transparent;color:var(--muted);font-size:.85rem;text-align:center}
 .msg.info a{display:inline-block;margin-top:8px}
+.chat-aviso{font-size:.74rem;color:var(--muted);padding:6px 14px;border-top:1px solid var(--line);background:var(--card);line-height:1.4}
+.chat-aviso a{color:var(--cyan)}
 .chat-form{display:flex;gap:8px;padding:10px;border:0;border-top:1px solid var(--line);background:var(--card);margin:0;max-width:none;border-radius:0;grid-template-columns:none}
 .chat-form input{flex:1;min-width:0}
 .chat-form button{background:var(--grad);color:#020613;border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
@@ -175,13 +177,14 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
       <textarea name="descripcion" required placeholder="Qué problema resuelve, para quién es, en qué etapa está..."></textarea>
     </label>
     <button class="submit full" type="submit">Enviar por WhatsApp</button>
-    <p class="aviso full">Tus datos solo se usan para responderte.</p>
+    <p class="aviso full">Tus datos solo se usan para responderte. <a href="privacidad.html">Política de privacidad</a>.</p>
   </form>
 </section>
 
 <footer>
   <strong>SINERGIA IA</strong><br>
-  Convertimos ideas en apps y startups con inteligencia artificial · 2026
+  Convertimos ideas en apps y startups con inteligencia artificial · 2026<br>
+  <a href="privacidad.html">Política de privacidad</a>
 </footer>
 
 <a class="wa-float" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
@@ -199,6 +202,7 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
     <button class="chat-x" type="button" onclick="cerrarChat()" aria-label="Cerrar chat">×</button>
   </div>
   <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-aviso">Te responde un asistente con IA y el equipo de Sinergia lee la charla para contactarte. Al escribir aceptás la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. No compartas datos sensibles.</div>
   <form class="chat-form" id="chatForm" autocomplete="off">
     <input id="chatInput" maxlength="600" placeholder="Escribí tu mensaje…" aria-label="Tu mensaje" disabled>
     <button type="submit" id="chatSend" disabled>Enviar</button>

@@ -1,8 +1,9 @@
-const CACHE = "sinergia-v3";
+const CACHE = "sinergia-v4";
 const ARCHIVOS = [
   "./",
   "index.html",
   "app.html",
+  "privacidad.html",
   "manifest.webmanifest",
   "assets/icon-192.png",
   "assets/icon-512.png",
