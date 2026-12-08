@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervisor IA · Sinergia IA</title><meta name="description" content="Una app para Mac que mira tus chats de WhatsApp y tus conversaciones con IA, y te arma por proyecto un resumen ordenado de todos tus avances.">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020613;--card:#0a1333;--line:rgba(34,216,245,.18);--txt:#f5f7ff;--muted:#9aa6cf;--cyan:#22d8f5;--violet:#8b5cf6;--grad:linear-gradient(90deg,#22d8f5,#8b5cf6)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+a{color:var(--cyan)}header{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(2,6,19,.95);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.04em;color:var(--txt);text-decoration:none}.brand img{width:36px;height:36px;border-radius:9px}
+.back{color:var(--muted);text-decoration:none;font-size:.92rem}
+.hero{padding:48px 6vw 28px;border-bottom:1px solid var(--line)}.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:10px}
+.hero p{color:var(--muted);max-width:720px;font-size:1.08rem}.badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.badge{font-size:.8rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:#c9d3ff}.badge.est{border-color:rgba(37,211,102,.5);color:#7ef0a8}
+.upd{display:inline-block;font-size:.85rem;color:#facc15;margin-bottom:18px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;background:#25d366;color:#04210f}
+.wrap{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:36px 6vw 80px}
+nav.idx{position:sticky;top:90px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+nav.idx b{font-family:Orbitron,sans-serif;font-size:.8rem;letter-spacing:.08em;color:var(--cyan);display:block;margin-bottom:10px}
+nav.idx a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.93rem}nav.idx a:hover{color:var(--txt)}
+article h2{font-family:Orbitron,sans-serif;font-size:1.15rem;margin:34px 0 12px;padding-top:6px;color:var(--txt);scroll-margin-top:90px}article h2:first-child{margin-top:0}
+article p,article li{color:#cdd5f5}article p{margin-bottom:10px}article ul,article ol{padding-left:22px;display:grid;gap:6px}article strong{color:var(--txt)}
+
+.tabs{display:flex;gap:10px;padding:26px 6vw 0;border-bottom:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--line);border-bottom:none;color:var(--muted);padding:12px 22px;border-radius:12px 12px 0 0;font:inherit;font-weight:600;cursor:pointer}
+.tab svg{width:22px;height:22px}.tab.on{background:var(--card);color:var(--txt);border-color:rgba(34,216,245,.45)}
+.pane{display:none}.pane.on{display:grid}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line);font-size:.88rem}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav.idx{position:static}}
+</style></head><body>
+<header><a class="brand" href="../index.html"><img src="../assets/icon-192.png" alt="">SINERGIA IA</a><a class="back" href="../index.html#productos">← Todos los productos</a></header>
+<section class="hero"><h1>Supervisor IA</h1><p>Una app para Mac que mira tus chats de WhatsApp y tus conversaciones con IA, y te arma por proyecto un resumen ordenado de todos tus avances.</p>
+<div class="badges"><span class="badge est">En desarrollo</span><span class="badge">Mac (macOS 14 o más nuevo)</span><span class="badge">Versión 0.5.0</span></div>
+<span class="upd">↻ Se actualiza cada tanto con mejoras nuevas</span><br>
+<a class="btn" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA,%20quiero%20consultar%20por%20Supervisor%20IA" target="_blank" rel="noopener">Consultar por WhatsApp</a></section>
+<div class="tabs"><button class="tab on" data-p="p-mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20l-1.5-3h-17z" fill="currentColor"/></svg>Mac</button></div><div class="wrap pane on" id="p-mac"><nav class="idx"><b>ÍNDICE</b><a href="#mac-para-que-sirve">Para qué sirve</a><a href="#mac-funciones-principales">Funciones principales</a><a href="#mac-como-funciona">Cómo funciona</a><a href="#mac-como-se-configura">Cómo se configura</a><a href="#mac-ficha-tecnica">Ficha técnica</a><a href="#mac-preguntas-frecuentes">Preguntas frecuentes</a><a href="#mac-limitaciones">Limitaciones</a><a href="#mac-novedades">Novedades</a></nav><article><h2 id="mac-para-que-sirve">Para qué sirve</h2>
+<ul>
+<li>No perder el hilo cuando llevás muchos proyectos a la vez.</li>
+<li>Tener el resumen del día de cada proyecto sin releer todos los chats.</li>
+<li>Juntar en un solo lugar lo que hablás por WhatsApp y lo que trabajás con Claude, ChatGPT y Gemini.</li>
+<li>Preguntarle a una IA cómo va cualquier proyecto y recibir una respuesta ordenada.</li>
+</ul>
+<h2 id="mac-funciones-principales">Funciones principales</h2>
+<ul>
+<li><strong>Lee WhatsApp:</strong> desde la app de Mac o WhatsApp Web en Chrome, con todos los chats o solo los que elijas.</li>
+<li><strong>Lee tus charlas con IA:</strong> Claude, ChatGPT y Gemini, desde sus apps o desde la web.</li>
+<li><strong>Notas y Recordatorios:</strong> también puede sumar lo que anotás en la Mac.</li>
+<li><strong>Escucha los audios</strong> y los pasa a texto.</li>
+<li><strong>Proyectos y línea de tiempo:</strong> ordena todo por proyecto y muestra los avances en orden.</li>
+<li><strong>Para revisar:</strong> te muestra lo que la IA no supo ubicar, para que lo confirmes vos.</li>
+<li><strong>Resúmenes del día</strong> automáticos, a la hora que elijas.</li>
+<li><strong>Chat con la IA supervisora:</strong> le preguntás lo que necesites sobre tus proyectos.</li>
+<li><strong>Accesos:</strong> interruptores para elegir en qué apps y en qué páginas web puede entrar y en cuáles no.</li>
+<li><strong>Candado:</strong> para hacer cambios hay que poner la contraseña de la Mac o Touch ID.</li>
+<li><strong>Límite de gasto:</strong> tope diario y mensual de IA, y un botón para pausar la IA por completo.</li>
+<li><strong>Cuándo trabaja:</strong> a un horario fijo o cuando la Mac está sin uso.</li>
+<li><strong>Resúmenes por correo:</strong> te manda el resumen de cada proyecto por mail a las personas que elijas, todos los días o solo cuando hubo novedades.</li>
+<li><strong>Aviso de datos sensibles:</strong> antes de autorizar una app o página, te avisa qué información podría leer.</li>
+<li><strong>Primeros pasos y tutorial:</strong> una guía inicial para dejarla andando paso a paso.</li>
+</ul>
+<h2 id="mac-como-funciona">Cómo funciona</h2>
+<p>La app mira la pantalla de las apps y páginas que vos autorizaste, lee los mensajes y los audios, pide un resumen a la IA y guarda todo ordenado por proyecto en tu Mac. Solo mira: nunca escribe ni manda nada.</p>
+<p>Mientras trabaja te avisa en pantalla que está usando la Mac. Si tocás el mouse o el teclado, se pausa.</p>
+<h2 id="mac-como-se-configura">Cómo se configura</h2>
+<ol>
+<li>Instalar la app en la Mac.</li>
+<li>Seguir los "Primeros pasos": dar los permisos de Grabación de pantalla, Accesibilidad y Reconocimiento de voz.</li>
+<li>Elegir el proveedor de IA (Claude, ChatGPT o Gemini) y cargar su clave.</li>
+<li>En "Accesos", activar las apps y páginas que puede mirar y bloquear las demás.</li>
+<li>Elegir qué fuentes lee (WhatsApp, IAs, Notas, Recordatorios) y si mira todos los chats o solo algunos.</li>
+<li>Definir el límite de gasto y cuándo trabaja: a un horario o con la Mac sin uso.</li>
+<li>Si querés recibir los resúmenes por mail, cargar tu correo de envío en Ajustes → Correo, mandar un correo de prueba y agregar los destinatarios.</li>
+<li>Si querés más seguridad, activar el candado.</li>
+<li>Tocar "Ejecutar ahora" y soltar el mouse mientras trabaja.</li>
+</ol>
+<h2 id="mac-ficha-tecnica">Ficha técnica</h2>
+<ul>
+<li><strong>Sistema:</strong> macOS 14 (Sonoma) o más nuevo.</li>
+<li><strong>Procesador:</strong> Mac con chip Apple (M1 o más nuevo).</li>
+<li><strong>Tamaño:</strong> 4 MB aproximadamente.</li>
+<li><strong>Idioma de la app:</strong> español.</li>
+<li><strong>Fuentes que lee:</strong> WhatsApp (app de Mac o Web en Chrome), Claude, ChatGPT, Gemini, Notas y Recordatorios.</li>
+<li><strong>IA compatible:</strong> Anthropic (Claude), OpenAI (ChatGPT) y Google Gemini.</li>
+<li><strong>Audios:</strong> los pasa a texto con el reconocimiento de voz de la Mac.</li>
+<li><strong>Permisos de la Mac:</strong> Grabación de pantalla, Accesibilidad y Reconocimiento de voz.</li>
+<li><strong>Datos:</strong> quedan en tu Mac, en una base de datos local.</li>
+<li><strong>Correo:</strong> envío por SMTP desde tu propia cuenta (por ejemplo Gmail o iCloud). La contraseña se guarda en el Llavero de la Mac.</li>
+<li><strong>Internet:</strong> necesaria para las consultas a la IA y el envío de correos.</li>
+<li><strong>Versión:</strong> 0.5.0.</li>
+</ul>
+<h2 id="mac-preguntas-frecuentes">Preguntas frecuentes</h2>
+<p><strong>¿Cuánto cuesta?</strong> Consultanos por WhatsApp y te contamos. Además, el uso de IA tiene un costo que la app muestra y que podés limitar.</p>
+<p><strong>¿Manda mensajes por mí?</strong> No. Solo lee, nunca escribe ni envía nada.</p>
+<p><strong>¿Puede entrar a cualquier app?</strong> No. Solo a las apps y páginas que vos autorices en "Accesos".</p>
+<p><strong>¿Dónde quedan mis datos?</strong> En tu propia Mac.</p>
+<p><strong>¿Puedo frenar el gasto de IA?</strong> Sí, con un límite diario y mensual, o pausando la IA por completo.</p>
+<p><strong>¿Puedo usar la Mac mientras trabaja?</strong> Se pausa si tocás el mouse o el teclado; eso se puede apagar en Ajustes.</p>
+<p><strong>¿Puede mandar los resúmenes por mail?</strong> Sí, desde tu propio correo (Gmail, iCloud u otro), a las personas que elijas para cada proyecto.</p>
+<p><strong>¿Funciona en Windows?</strong> No, por ahora es solo para Mac.</p>
+<h2 id="mac-limitaciones">Limitaciones</h2>
+<ul>
+<li>Solo para Mac con macOS 14 o más nuevo.</li>
+<li>Usa la pantalla mientras lee, así que conviene dejar la Mac quieta en ese momento.</li>
+<li>Necesita la clave de un proveedor de IA.</li>
+<li>Está en desarrollo: puede cambiar seguido.</li>
+</ul>
+<h2 id="mac-novedades">Novedades</h2>
+<p>Este producto se actualiza cada tanto con mejoras.
+- Lectura de Claude, ChatGPT, Gemini, Notas y Recordatorios.
+- Accesos con interruptores por app y por página web.
+- Candado con contraseña o Touch ID.
+- Límite de gasto y pausa de la IA.
+- Envío de resúmenes por correo electrónico.
+- Aviso de datos sensibles y guía de primeros pasos.</p></article></div>
+<footer>SINERGIA IA · Este producto no se descarga desde la web: lo explicamos y configuramos con vos.</footer>
+<script>document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.pane").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.p).classList.add("on");});</script></body></html>
