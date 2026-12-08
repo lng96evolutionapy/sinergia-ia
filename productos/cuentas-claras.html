@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuentas Claras · Sinergia IA</title><meta name="description" content="Una app para dividir gastos con amigos y llevar tus finanzas personales, con IA que lee tus tickets.">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020613;--card:#0a1333;--line:rgba(34,216,245,.18);--txt:#f5f7ff;--muted:#9aa6cf;--cyan:#22d8f5;--violet:#8b5cf6;--grad:linear-gradient(90deg,#22d8f5,#8b5cf6)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+a{color:var(--cyan)}header{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(2,6,19,.95);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.04em;color:var(--txt);text-decoration:none}.brand img{width:36px;height:36px;border-radius:9px}
+.back{color:var(--muted);text-decoration:none;font-size:.92rem}
+.hero{padding:48px 6vw 28px;border-bottom:1px solid var(--line)}.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:10px}
+.hero p{color:var(--muted);max-width:720px;font-size:1.08rem}.badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.badge{font-size:.8rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:#c9d3ff}.badge.est{border-color:rgba(37,211,102,.5);color:#7ef0a8}
+.upd{display:inline-block;font-size:.85rem;color:#facc15;margin-bottom:18px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;background:#25d366;color:#04210f}
+.wrap{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:36px 6vw 80px}
+nav.idx{position:sticky;top:90px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+nav.idx b{font-family:Orbitron,sans-serif;font-size:.8rem;letter-spacing:.08em;color:var(--cyan);display:block;margin-bottom:10px}
+nav.idx a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.93rem}nav.idx a:hover{color:var(--txt)}
+article h2{font-family:Orbitron,sans-serif;font-size:1.15rem;margin:34px 0 12px;padding-top:6px;color:var(--txt);scroll-margin-top:90px}article h2:first-child{margin-top:0}
+article p,article li{color:#cdd5f5}article p{margin-bottom:10px}article ul,article ol{padding-left:22px;display:grid;gap:6px}article strong{color:var(--txt)}
+
+.tabs{display:flex;gap:10px;padding:26px 6vw 0;border-bottom:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--line);border-bottom:none;color:var(--muted);padding:12px 22px;border-radius:12px 12px 0 0;font:inherit;font-weight:600;cursor:pointer}
+.tab svg{width:22px;height:22px}.tab.on{background:var(--card);color:var(--txt);border-color:rgba(34,216,245,.45)}
+.pane{display:none}.pane.on{display:grid}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line);font-size:.88rem}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav.idx{position:static}}
+</style></head><body>
+<header><a class="brand" href="../index.html"><img src="../assets/icon-192.png" alt="">SINERGIA IA</a><a class="back" href="../index.html#productos">← Todos los productos</a></header>
+<section class="hero"><h1>Cuentas Claras</h1><p>Una app para dividir gastos con amigos y llevar tus finanzas personales, con IA que lee tus tickets.</p>
+<div class="badges"><span class="badge est">En prueba</span><span class="badge">iPhone (versión de prueba)</span><span class="badge">Versión 1.1.0</span></div>
+<span class="upd">↻ Se actualiza cada tanto con mejoras nuevas</span><br>
+<a class="btn" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA,%20quiero%20consultar%20por%20Cuentas%20Claras" target="_blank" rel="noopener">Consultar por WhatsApp</a></section>
+<div class="tabs"><button class="tab on" data-p="p-iphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>iPhone</button></div><div class="wrap pane on" id="p-iphone"><nav class="idx"><b>ÍNDICE</b><a href="#iphone-para-que-sirve">Para qué sirve</a><a href="#iphone-funciones-principales">Funciones principales</a><a href="#iphone-tutorial">Tutorial</a><a href="#iphone-como-funciona">Cómo funciona</a><a href="#iphone-ficha-tecnica">Ficha técnica</a><a href="#iphone-preguntas-frecuentes">Preguntas frecuentes</a><a href="#iphone-limitaciones">Limitaciones</a><a href="#iphone-novedades">Novedades</a></nav><article><h2 id="iphone-para-que-sirve">Para qué sirve</h2>
+<ul>
+<li>Dividir gastos de un viaje, una juntada o una casa compartida sin hacer cuentas a mano.</li>
+<li>Saber al instante quién le debe a quién, con la menor cantidad de transferencias posible.</li>
+<li>Llevar tus ingresos, gastos y cuentas personales en un solo lugar.</li>
+<li>Cargar gastos sacándole una foto al ticket o a la captura de una transferencia.</li>
+</ul>
+<h2 id="iphone-funciones-principales">Funciones principales</h2>
+<ul>
+<li><strong>Grupos:</strong> creás un grupo y tus amigos se suman con un código de 6 letras.</li>
+<li><strong>Gastos con uno o varios pagadores:</strong> cada gasto se reparte entre quienes correspondan.</li>
+<li><strong>Cálculo de saldos:</strong> la app arma el resumen de quién le paga a quién, simplificado.</li>
+<li><strong>Quién está conectado:</strong> ves quiénes del grupo están usando la app en ese momento.</li>
+<li><strong>Mi Billetera:</strong> ingresos, gastos y cuentas propias, privados solo para vos.</li>
+<li><strong>Lectura de tickets con IA:</strong> subís la foto y la IA carga el monto, la fecha y el comercio. Lo revisás antes de guardar.</li>
+<li><strong>Análisis de gastos:</strong> gráficos para ver en qué se va la plata.</li>
+<li><strong>Compartir el grupo</strong> desde el menú del celular.</li>
+<li><strong>Montos en pesos argentinos</strong> con el formato de acá ($ 1.234,56).</li>
+</ul>
+<h2 id="iphone-tutorial">Tutorial</h2>
+<p>Mirá el video: muestra paso a paso cómo se usa la app.</p>
+<video controls playsinline preload="metadata" poster="videos/iphone-poster.jpg" style="width:100%;max-width:820px;border-radius:14px;border:1px solid var(--line);margin:6px 0 16px"><source src="videos/cuentas-claras-demo.mp4" type="video/mp4"></video>
+<ol>
+<li><strong>Entrá:</strong> iniciá sesión con tu mail o con tu cuenta de Google.</li>
+<li><strong>Creá un grupo:</strong> ponele nombre (por ejemplo "Viaje a Mendoza") y sumá a los integrantes.</li>
+<li><strong>Compartí el código:</strong> mandales a tus amigos el código de 6 letras para que se unan.</li>
+<li><strong>Cargá los gastos:</strong> qué se compró, cuánto salió, quién pagó y entre quiénes se divide.</li>
+<li><strong>Usá la foto del ticket:</strong> tocá "Subir captura o ticket", sacale una foto y revisá lo que leyó la IA antes de guardar.</li>
+<li><strong>Mirá los saldos:</strong> la app te dice quién le tiene que pagar a quién para quedar a mano.</li>
+<li><strong>Mi Billetera:</strong> cargá tus cuentas y tus movimientos para ver tu patrimonio y tus gastos del mes.</li>
+</ol>
+<h2 id="iphone-como-funciona">Cómo funciona</h2>
+<p>Entrás con tu cuenta, creás un grupo o te sumás con un código, y entre todos cargan los gastos. La app calcula los saldos sola. Todo se guarda en la nube, así que cada integrante ve lo mismo desde su celular.</p>
+<h2 id="iphone-ficha-tecnica">Ficha técnica</h2>
+<ul>
+<li><strong>Sistema:</strong> iPhone con iOS 16 o más nuevo.</li>
+<li><strong>Estado:</strong> versión de prueba (TestFlight). La versión para Android está en preparación.</li>
+<li><strong>Idioma:</strong> español.</li>
+<li><strong>Moneda:</strong> pesos argentinos.</li>
+<li><strong>Inicio de sesión:</strong> mail y contraseña, o cuenta de Google.</li>
+<li><strong>Inteligencia artificial:</strong> Google Gemini, solo para leer tickets y capturas.</li>
+<li><strong>Datos:</strong> en la nube de Google (Firebase), con reglas que solo dejan ver cada grupo a sus integrantes y Mi Billetera solo a vos.</li>
+<li><strong>Internet:</strong> necesaria para sincronizar los datos.</li>
+<li><strong>Edad mínima:</strong> 13 años.</li>
+<li><strong>Versión:</strong> 1.1.0.</li>
+</ul>
+<h2 id="iphone-preguntas-frecuentes">Preguntas frecuentes</h2>
+<p><strong>¿Cuánto cuesta?</strong> Consultanos por WhatsApp y te contamos.</p>
+<p><strong>¿Quién ve mis gastos?</strong> Los gastos de un grupo los ven solo sus integrantes. Mi Billetera la ves solo vos.</p>
+<p><strong>¿Qué pasa con las fotos de los tickets?</strong> Se envían a la IA de Google solo para leer los datos del gasto. No se usan para publicidad.</p>
+<p><strong>¿Venden mis datos?</strong> No. No se venden ni se usan para publicidad.</p>
+<p><strong>¿Puedo borrar mi cuenta?</strong> Sí, desde "Tu cuenta" → "Borrar mi cuenta".</p>
+<p><strong>¿Puedo sacar a alguien de un grupo?</strong> Sí, mientras no tenga gastos cargados, para no romper los saldos.</p>
+<p><strong>¿Hay versión para Android?</strong> Está en preparación.</p>
+<h2 id="iphone-limitaciones">Limitaciones</h2>
+<ul>
+<li>Por ahora está disponible como versión de prueba para iPhone.</li>
+<li>Necesita internet para cargar y ver los gastos.</li>
+<li>No está pensada para la contabilidad de una empresa.</li>
+</ul>
+<h2 id="iphone-novedades">Novedades</h2>
+<ul>
+<li>Versión para iPhone en prueba.</li>
+<li>Auditoría completa y corrección de errores.</li>
+<li>Mejor seguridad: cada usuario ve solo sus grupos y sus datos.</li>
+<li>Fechas y montos en formato argentino, y botón para compartir el grupo.</li>
+</ul></article></div>
+<footer>SINERGIA IA · Este producto no se descarga desde la web: lo explicamos y configuramos con vos.</footer>
+<script>document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.pane").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.p).classList.add("on");});</script></body></html>
