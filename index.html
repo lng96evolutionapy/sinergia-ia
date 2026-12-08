@@ -515,5 +515,9 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
 (function(){const c=document.querySelector('.cta');if(!c||!('IntersectionObserver' in window))return;
 new IntersectionObserver(e=>document.body.classList.toggle('cta-vis',e[0].isIntersecting)).observe(c);})();
 </script>
+<script>
+// Siempre busca la versión nueva de la página (si no hay internet, usa la copia guardada).
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}
+</script>
 </body>
 </html>
