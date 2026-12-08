@@ -1,4 +1,4 @@
-const CACHE = "sinergia-v4";
+const CACHE = "sinergia-v5";
 const ARCHIVOS = [
   "./",
   "index.html",
@@ -28,7 +28,16 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   // El chat habla con el bot en otro dominio: eso nunca se guarda en caché.
   if (new URL(e.request.url).origin !== self.location.origin) return;
+  // Primero internet (así siempre se ve la versión nueva); si no hay conexión, la copia guardada.
   e.respondWith(
-    caches.match(e.request).then((r) => r || fetch(e.request))
+    fetch(e.request, { cache: "no-cache" })
+      .then((res) => {
+        if (res && res.ok) {
+          const copia = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copia));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request))
   );
 });
