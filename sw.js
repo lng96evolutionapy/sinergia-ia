@@ -1,4 +1,4 @@
-const CACHE = "sinergia-v2";
+const CACHE = "sinergia-v3";
 const ARCHIVOS = [
   "./",
   "index.html",
@@ -25,6 +25,8 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  // El chat habla con el bot en otro dominio: eso nunca se guarda en caché.
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     caches.match(e.request).then((r) => r || fetch(e.request))
   );

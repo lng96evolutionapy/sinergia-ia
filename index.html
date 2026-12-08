@@ -76,6 +76,31 @@ textarea{min-height:120px;resize:vertical}
 footer{text-align:center;color:var(--muted);padding:40px 6vw;border-top:1px solid var(--line);font-size:.88rem}
 footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.06em}
 @media(max-width:640px){nav{display:none}form{padding:22px}}
+/* Chat con el asistente (bot de Sinergia) */
+.btn-chat{background:transparent;color:var(--txt);border:1px solid rgba(139,92,246,.7)}
+.btn-chat:hover{box-shadow:0 0 18px rgba(139,92,246,.35)}
+.chat-float{position:fixed;right:18px;bottom:88px;width:58px;height:58px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:20;border:0;cursor:pointer}
+.chat-float svg{width:28px;height:28px;fill:#020613}
+.chat-box{position:fixed;right:18px;bottom:18px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 36px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;z-index:30}
+.chat-box.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.chat-head img{width:34px;height:34px;border-radius:9px}
+.chat-head .t{flex:1;line-height:1.2}
+.chat-head .t b{font-family:Orbitron,sans-serif;font-size:.85rem;letter-spacing:.04em}
+.chat-head .t small{display:block;color:var(--muted);font-size:.75rem}
+.chat-x{background:none;border:0;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:.94rem;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.yo{background:linear-gradient(90deg,rgba(34,216,245,.25),rgba(139,92,246,.3));align-self:flex-end;border-bottom-right-radius:4px}
+.msg.info{align-self:center;background:transparent;color:var(--muted);font-size:.85rem;text-align:center}
+.msg.info a{display:inline-block;margin-top:8px}
+.chat-form{display:flex;gap:8px;padding:10px;border:0;border-top:1px solid var(--line);background:var(--card);margin:0;max-width:none;border-radius:0;grid-template-columns:none}
+.chat-form input{flex:1;min-width:0}
+.chat-form button{background:var(--grad);color:#020613;border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
+.chat-form button:disabled,.chat-form input:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:640px){.chat-box{right:12px;bottom:12px}}
+
 </style>
 </head>
 <body>
@@ -96,7 +121,8 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
   <a class="btn btn-main" href="#contacto" onclick="setTipo('Tengo una idea de app')">Enviar mi idea</a>
   <a class="btn btn-ghost" href="#contacto" onclick="setTipo('Solicitar cita')">Pedir una cita</a>
   <br>
-  <a class="btn btn-wa" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener">Hablanos por WhatsApp · 351 676 0000</a>
+  <a class="btn btn-wa" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener">Chatear por WhatsApp · 351 676 0000</a>
+  <button class="btn btn-chat" type="button" onclick="abrirChat()">Chatear acá, sin WhatsApp</button>
 </div>
 
 <section id="servicios">
@@ -122,8 +148,11 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
 
 <section id="contacto">
   <h2>Hablemos</h2>
-  <p class="sub">Escribinos directo por WhatsApp al <strong>351 676 0000</strong>: nuestro asistente te responde al instante y te ayuda a ordenar tu idea. O, si preferís, completá el formulario.</p>
-  <p style="text-align:center;margin-bottom:28px"><a class="btn btn-wa" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener">Chatear ahora por WhatsApp</a></p>
+  <p class="sub">Contale tu idea a nuestro asistente: te responde al instante, te ayuda a ordenarla y el equipo te llama para charlarla. Podés escribirle por WhatsApp al <strong>351 676 0000</strong> o chatear acá mismo si no tenés WhatsApp. Si preferís, completá el formulario.</p>
+  <p style="text-align:center;margin-bottom:28px">
+    <a class="btn btn-wa" href="https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener">Chatear por WhatsApp</a>
+    <button class="btn btn-chat" type="button" onclick="abrirChat()">Chatear acá, sin WhatsApp</button>
+  </p>
   <form id="form">
     <label>Nombre
       <input name="nombre" required placeholder="Tu nombre">
@@ -159,6 +188,23 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>
 </a>
 
+<button class="chat-float" type="button" onclick="abrirChat()" aria-label="Chatear con el asistente de Sinergia acá">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2zm3 6v2h2V9H7zm4 0v2h2V9h-2zm4 0v2h2V9h-2z"/></svg>
+</button>
+
+<div class="chat-box" id="chatBox" role="dialog" aria-label="Chat con el asistente de Sinergia IA">
+  <div class="chat-head">
+    <img src="assets/icon-192.png" alt="">
+    <div class="t"><b>SINERGIA IA</b><small id="chatEstado">Asistente · conectando…</small></div>
+    <button class="chat-x" type="button" onclick="cerrarChat()" aria-label="Cerrar chat">×</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatInput" maxlength="600" placeholder="Escribí tu mensaje…" aria-label="Tu mensaje" disabled>
+    <button type="submit" id="chatSend" disabled>Enviar</button>
+  </form>
+</div>
+
 <script>
 // Reemplazá por tu número con código de país, sin + ni espacios. Ej: 5493510000000
 const WHATSAPP_NUMBER = "5493516760000";
@@ -179,6 +225,118 @@ document.getElementById("form").addEventListener("submit", (e) => {
   if (f.get("fecha")) msg += `Fecha preferida: ${f.get("fecha")}\n`;
   msg += `\n${f.get("descripcion")}`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+});
+
+// ---------- Chat con el asistente (habla con el bot de Sinergia) ----------
+const BOT_URL = "https://botsinergiaia.ngrok.app";
+const WA_LINK = "https://wa.me/5493516760000?text=Hola%20Sinergia%20IA%2C%20quiero%20contarles%20mi%20idea";
+const chatBox = document.getElementById("chatBox");
+const chatMsgs = document.getElementById("chatMsgs");
+const chatInput = document.getElementById("chatInput");
+const chatSend = document.getElementById("chatSend");
+const chatEstado = document.getElementById("chatEstado");
+let chatIniciado = false;
+let enviando = false;
+
+function idSesion(){
+  let id = "";
+  try { id = localStorage.getItem("sinergiaChatId") || ""; } catch (e) {}
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
+    const b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    id = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+    try { localStorage.setItem("sinergiaChatId", id); } catch (e) {}
+  }
+  return id;
+}
+
+function burbuja(texto, quien){
+  const d = document.createElement("div");
+  d.className = "msg " + quien;
+  d.textContent = texto;
+  chatMsgs.appendChild(d);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  return d;
+}
+
+function avisoWhatsApp(texto){
+  const d = document.createElement("div");
+  d.className = "msg info";
+  d.appendChild(document.createTextNode(texto));
+  d.appendChild(document.createElement("br"));
+  const a = document.createElement("a");
+  a.className = "btn btn-wa";
+  a.href = WA_LINK; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "Escribir por WhatsApp";
+  d.appendChild(a);
+  chatMsgs.appendChild(d);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+
+function habilitar(si){
+  chatInput.disabled = !si;
+  chatSend.disabled = !si;
+  if (si) chatInput.focus();
+}
+
+async function pedir(ruta, opciones, ms){
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(BOT_URL + ruta, { ...opciones, signal: ctrl.signal, headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "1" } });
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function abrirChat(){
+  chatBox.classList.add("open");
+  if (chatIniciado) { if (!chatInput.disabled) chatInput.focus(); return; }
+  chatIniciado = true;
+  let online = false;
+  try {
+    const r = await pedir("/webchat/estado", { method: "GET" }, 6000);
+    online = r.ok && (await r.json()).online === true;
+  } catch (e) { online = false; }
+  if (!online) {
+    chatEstado.textContent = "Asistente · desconectado";
+    avisoWhatsApp("Ahora el asistente no está conectado. Escribinos por WhatsApp y te respondemos.");
+    chatIniciado = false;
+    return;
+  }
+  chatEstado.textContent = "Asistente · en línea";
+  burbuja("¡Hola! Soy el asistente de Sinergia IA. Contame, ¿qué idea tenés en mente?", "bot");
+  habilitar(true);
+}
+
+function cerrarChat(){ chatBox.classList.remove("open"); }
+
+document.getElementById("chatForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const texto = chatInput.value.trim();
+  if (!texto || enviando) return;
+  enviando = true;
+  chatInput.value = "";
+  burbuja(texto, "yo");
+  habilitar(false);
+  const escribiendo = burbuja("escribiendo…", "info");
+  try {
+    const r = await pedir("/webchat/mensaje", { method: "POST", body: JSON.stringify({ sessionId: idSesion(), text: texto }) }, 45000);
+    const data = await r.json().catch(() => ({}));
+    escribiendo.remove();
+    if (data.ok && data.reply) {
+      burbuja(data.reply, "bot");
+      habilitar(true);
+    } else {
+      avisoWhatsApp(data.error || "No pude responder ahora. Escribinos por WhatsApp.");
+      if (data.code === "rapido" || data.code === "vacio") habilitar(true);
+    }
+  } catch (err) {
+    escribiendo.remove();
+    chatEstado.textContent = "Asistente · desconectado";
+    avisoWhatsApp("Se cortó la conexión con el asistente. Escribinos por WhatsApp y te respondemos.");
+  }
+  enviando = false;
 });
 </script>
 </body>
