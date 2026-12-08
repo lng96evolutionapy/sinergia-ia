@@ -153,6 +153,7 @@ section{scroll-margin-top:80px}
     <a href="#startups">Startups</a>
     <a href="#negocios">Negocios</a>
     <a href="#asesoramiento">Asesoramiento</a>
+    <a href="#por-que">Nosotros</a>
     <a href="#productos">Productos</a>
     <a href="#proceso">Cómo trabajamos</a>
     <a href="#contacto">Contacto</a>
@@ -485,24 +486,28 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
 (function(){
   const nav=document.getElementById('menu');
   const links=[...nav.querySelectorAll('a')];
-  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  let actual=null;
-  function marcar(id){
+  const todas=[...document.querySelectorAll('section[id]')];
+  let actual='';let pend=false;
+  function calcular(){
+    pend=false;
+    // La sección actual es la última cuyo título ya pasó por debajo de la barra de arriba.
+    const tope=(document.querySelector('header')||{offsetHeight:0}).offsetHeight+40;
+    let id='';
+    for(const sc of todas){if(sc.getBoundingClientRect().top<=tope)id=sc.id;else break;}
+    if(id==='futuro')id='por-que'; // "Cómo vemos el futuro" es parte de Nosotros
     if(id===actual)return; actual=id;
     links.forEach(a=>{
       const on=a.getAttribute('href')==='#'+id;
       a.classList.toggle('act',on);
-      // Solo mueve la tira de arriba (horizontal); nunca la página.
       if(on&&window.innerWidth<=640){
         const x=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;
-        nav.scrollTo({left:Math.max(0,x),behavior:'smooth'});
+        nav.scrollTo({left:Math.max(0,x),behavior:'smooth'}); // solo la tira, nunca la página
       }
     });
   }
-  const obs=new IntersectionObserver(ents=>{
-    ents.forEach(en=>{if(en.isIntersecting)marcar(en.target.id);});
-  },{rootMargin:'-120px 0px -60% 0px',threshold:0});
-  secs.forEach(sc=>obs.observe(sc));
+  window.addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(calcular);}},{passive:true});
+  window.addEventListener('resize',calcular);
+  calcular();
 })();
 </script>
 <script>
