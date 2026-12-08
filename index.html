@@ -94,18 +94,19 @@ textarea{min-height:120px;resize:vertical}
 .tag.uso{border-color:rgba(34,216,245,.5);color:var(--cyan)}
 footer{text-align:center;color:var(--muted);padding:40px 6vw;border-top:1px solid var(--line);font-size:.88rem}
 footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.06em}
-.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;width:44px;height:40px;font-size:1.3rem;cursor:pointer}
+.menu-btn{display:none}
 @media(max-width:640px){
   form{padding:22px}
-  .menu-btn{display:block}
-  nav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(2,6,19,.98);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 6vw 16px}
-  nav.open{display:flex}
-  nav a{margin:0;padding:13px 4px;border-bottom:1px solid var(--line);font-size:1.05rem;color:var(--txt)}
-  nav a:last-child{border-bottom:0}
+  header{flex-wrap:wrap;padding:10px 0 0;gap:0}
+  header .brand{padding:0 5vw 8px}
+  nav{display:flex;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:6px 5vw 10px;border-top:1px solid var(--line)}
+  nav::-webkit-scrollbar{display:none}
+  nav a{margin:0;flex:0 0 auto;white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;color:var(--txt);background:rgba(10,19,51,.8)}
+  nav a.act{background:var(--grad);color:#020613;border-color:transparent;font-weight:600}
   .wa-float,.chat-float{width:50px;height:50px;right:14px}
   .wa-float{bottom:14px}.chat-float{bottom:74px}
   body{padding-bottom:130px}
-  section{scroll-margin-top:70px}
+  section{scroll-margin-top:110px}
 }
 section{scroll-margin-top:80px}
 /* Chat con el asistente (bot de Sinergia) */
@@ -141,7 +142,6 @@ section{scroll-margin-top:80px}
 
 <header>
   <a class="brand" href="#top"><img src="assets/icon-192.png" alt="">SINERGIA IA</a>
-  <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">☰</button>
   <nav id="menu">
     <a href="#servicios">Servicios</a>
     <a href="#startups">Startups</a>
@@ -461,8 +461,9 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
 });
 </script>
 <script>
-function toggleMenu(){const m=document.getElementById('menu'),b=document.querySelector('.menu-btn');const o=m.classList.toggle('open');b.textContent=o?'✕':'☰';b.setAttribute('aria-expanded',o);}
-document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('menu');if(m.classList.contains('open'))toggleMenu();}));
+(function(){const links=[...document.querySelectorAll('#menu a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function mark(){let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<160)cur=sc;}links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;a.classList.toggle('act',!!on);if(on&&window.innerWidth<=640){a.scrollIntoView({block:'nearest',inline:'center'});}});}
+let t;window.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(mark,80);},{passive:true});mark();})();
 </script>
 </body>
 </html>
