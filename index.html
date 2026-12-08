@@ -85,6 +85,9 @@ textarea{min-height:120px;resize:vertical}
 .steps .card{position:relative;padding-top:52px}
 .steps .card::before{counter-increment:st;content:counter(st,decimal-leading-zero);position:absolute;top:18px;left:24px;font-family:Orbitron,sans-serif;font-weight:800;font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lema{margin:30px auto 0;max-width:760px;text-align:center;font-size:1.15rem;color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(180deg,var(--card),var(--bg2))}
+.fut{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:8px}
+.fut ul{padding-left:20px;color:var(--muted);display:grid;gap:6px;margin-top:8px}
+.fut li strong{color:var(--txt)}
 footer{text-align:center;color:var(--muted);padding:40px 6vw;border-top:1px solid var(--line);font-size:.88rem}
 footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.06em}
 .menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;width:44px;height:40px;font-size:1.3rem;cursor:pointer}
@@ -206,6 +209,17 @@ section{scroll-margin-top:80px}
     <div class="card"><h3>Vos seguís con lo tuyo</h3><p>No necesitás aprender a programar ni a usar IA. Vos te ocupás de tu negocio y de tus clientes.</p></div>
   </div>
   <p class="lema">Usamos inteligencia artificial para que vos no tengas que hacerlo.</p>
+</section>
+
+<section id="futuro">
+  <h2>Cómo vemos el futuro</h2>
+  <p class="sub">Hoy los negocios compiten contra empresas con grandes equipos, grandes sistemas y mucha inversión. Creemos que la diferencia ya no la marca quién tiene más recursos, sino quién los usa mejor.</p>
+  <div class="fut">
+    <div class="card"><h3>La clave es ver el negocio completo</h3><p>La inteligencia artificial no sirve para todo ni en todos lados. Su valor aparece cuando alguien mira el negocio de punta a punta y decide dónde conviene aplicarla y dónde no. Ese es nuestro trabajo.</p></div>
+    <div class="card"><h3>Optimizar es competir</h3><p>Cuando las tareas repetitivas se automatizan bien, el negocio gana en tres cosas:</p>
+      <ul><li><strong>Costos más bajos:</strong> se reducen los costos fijos de operar día a día.</li><li><strong>Más tiempo:</strong> las respuestas, el seguimiento de clientes y el orden se resuelven solos.</li><li><strong>Mejor margen:</strong> lo que se ahorra queda como ganancia en cada venta.</li></ul></div>
+    <div class="card"><h3>Los que se adelanten van a liderar</h3><p>Creemos que en los próximos años los negocios que incorporen inteligencia artificial con criterio van a poder ofrecer lo mismo a un costo menor y más rápido que su competencia. Queremos que tu negocio esté de ese lado.</p></div>
+  </div>
 </section>
 
 <section id="productos">
