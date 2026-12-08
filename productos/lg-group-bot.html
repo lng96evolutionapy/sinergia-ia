@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LG GROUP Bot · Sinergia IA</title><meta name="description" content="Un asistente con IA que atiende el WhatsApp de tu negocio, ordena tus clientes y te avisa lo importante.">
+<title>LG GROUP Bot · Sinergia IA</title><meta name="description" content="Un centro con IA para el WhatsApp de tus negocios: un bot principal y sub-bots por negocio que atienden, ordenan tus clientes y te avisan lo importante.">
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +19,10 @@ nav.idx b{font-family:Orbitron,sans-serif;font-size:.8rem;letter-spacing:.08em;c
 nav.idx a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.93rem}nav.idx a:hover{color:var(--txt)}
 article h2{font-family:Orbitron,sans-serif;font-size:1.15rem;margin:34px 0 12px;padding-top:6px;color:var(--txt);scroll-margin-top:90px}article h2:first-child{margin-top:0}
 article p,article li{color:#cdd5f5}article p{margin-bottom:10px}article ul,article ol{padding-left:22px;display:grid;gap:6px}article strong{color:var(--txt)}
+.esquema{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:6px 0 14px;display:grid;gap:10px}
+.esquema .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:.85rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:#c9d3ff;background:rgba(34,216,245,.06)}
+.chip.main{border-color:rgba(37,211,102,.55);color:#7ef0a8}.chip.neg{border-color:rgba(139,92,246,.6);color:#d6c8ff}
 
 .tabs{display:flex;gap:10px;padding:26px 6vw 0;border-bottom:1px solid var(--line)}
 .tab{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--line);border-bottom:none;color:var(--muted);padding:12px 22px;border-radius:12px 12px 0 0;font:inherit;font-weight:600;cursor:pointer}
@@ -28,30 +32,53 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 @media(max-width:820px){.wrap{grid-template-columns:1fr}nav.idx{position:static}}
 </style></head><body>
 <header><a class="brand" href="../index.html"><img src="../assets/icon-192.png" alt="">SINERGIA IA</a><a class="back" href="../index.html#productos">← Todos los productos</a></header>
-<section class="hero"><h1>LG GROUP Bot</h1><p>Un asistente con IA que atiende el WhatsApp de tu negocio, ordena tus clientes y te avisa lo importante.</p>
-<div class="badges"><span class="badge est">Disponible</span><span class="badge">Mac (app de escritorio)</span><span class="badge">Versión 1.6.1</span></div>
+<section class="hero"><h1>LG GROUP Bot</h1><p>Un centro con IA para el WhatsApp de tus negocios: un bot principal que atiende a todos y sub-bots especializados para cada negocio. Ordena tus clientes, sabe de dónde vino cada uno y te avisa lo importante.</p>
+<div class="badges"><span class="badge est">Disponible</span><span class="badge">Mac (app de escritorio)</span><span class="badge">Versión 1.6.2</span></div>
 <span class="upd">↻ Se actualiza cada tanto con mejoras nuevas</span><br><p style="margin:0 0 18px;padding:12px 16px;border-radius:12px;border:1px solid rgba(37,211,102,.45);background:rgba(37,211,102,.08);color:var(--txt);max-width:720px">💬 <strong>Lo podés probar ahora:</strong> el asistente que atiende el WhatsApp y el chat de la página de Sinergia IA es este mismo bot. <a href="../index.html#contacto">Ir a probarlo</a></p>
 <a class="btn" href="https://wa.me/5493516760000?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20Sinergia%20y%20quiero%20consultar%20por%20LG%20GROUP%20Bot" target="_blank" rel="noopener">Consultar por WhatsApp</a></section>
-<div class="tabs"><button class="tab on" data-p="p-mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20l-1.5-3h-17z" fill="currentColor"/></svg>Mac</button></div><div class="wrap pane on" id="p-mac"><nav class="idx"><b>ÍNDICE</b><a href="#mac-para-que-sirve">Para qué sirve</a><a href="#mac-funciones-principales">Funciones principales</a><a href="#mac-como-funciona">Cómo funciona</a><a href="#mac-como-se-configura">Cómo se configura</a><a href="#mac-ficha-tecnica">Ficha técnica</a><a href="#mac-preguntas-frecuentes">Preguntas frecuentes</a><a href="#mac-limitaciones">Limitaciones</a><a href="#mac-novedades">Novedades</a></nav><article><h2 id="mac-para-que-sirve">Para qué sirve</h2>
+<div class="tabs"><button class="tab on" data-p="p-mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20l-1.5-3h-17z" fill="currentColor"/></svg>Mac</button></div><div class="wrap pane on" id="p-mac"><nav class="idx"><b>ÍNDICE</b><a href="#mac-para-que-sirve">Para qué sirve</a><a href="#mac-centro">Un centro para todos tus negocios</a><a href="#mac-funciones-principales">Funciones principales</a><a href="#mac-crm">CRM ordenado por negocio</a><a href="#mac-como-funciona">Cómo funciona</a><a href="#mac-como-se-configura">Cómo se configura</a><a href="#mac-ficha-tecnica">Ficha técnica</a><a href="#mac-preguntas-frecuentes">Preguntas frecuentes</a><a href="#mac-limitaciones">Limitaciones</a><a href="#mac-novedades">Novedades</a></nav><article><h2 id="mac-para-que-sirve">Para qué sirve</h2>
 <ul>
 <li>Responde los mensajes de WhatsApp de tu empresa al instante, a cualquier hora en que la app esté abierta.</li>
-<li>Guarda cada contacto con su ficha, sus etiquetas y toda la conversación, como un CRM.</li>
+<li>Con un solo número atendés varios negocios: cada uno tiene sus propios asistentes.</li>
+<li>Guarda cada contacto con su ficha, sus etiquetas, de dónde vino y toda la conversación, como un CRM.</li>
 <li>Te muestra en qué etapa está cada cliente con un tablero de ventas.</li>
 <li>Te avisa a tu propio WhatsApp cuando pasa algo importante o alguien necesita hablar con vos.</li>
-<li>Controla cuánto gasta en IA, con presupuestos y topes.</li>
+<li>Controla cuánto gasta en IA cada negocio y cada asistente, con presupuestos y topes.</li>
+</ul>
+<h2 id="mac-centro">Un centro para todos tus negocios</h2>
+<p>LG GROUP Bot funciona como una recepción: hay un <strong>bot principal</strong> que atiende a todos y, detrás, <strong>sub-bots</strong> especializados agrupados por <strong>negocio o rubro</strong>. Vos creás tus negocios y adentro creás o movés sus sub-bots.</p>
+<div class="esquema">
+<div class="fila"><span class="chip main">Bot principal</span><span style="color:var(--muted)">atiende a todos y deriva</span></div>
+<div class="fila"><span class="chip neg">Negocio: tu consultora</span><span class="chip">Sub-bot de ideas</span><span class="chip">Sub-bot de citas</span></div>
+<div class="fila"><span class="chip neg">Negocio: tu tienda</span><span class="chip">Sub-bot de ventas</span><span class="chip">Sub-bot de soporte</span></div>
+<div class="fila"><span class="chip neg">Negocio: otro proyecto</span><span class="chip">Sub-bot a tu medida</span></div>
+</div>
+<ul>
+<li><strong>Según por dónde entra la persona, la atiende el encargado:</strong> por una palabra clave (por ejemplo, el mensaje automático del botón de tu página), por el chat de tu página web o porque nombró a un asistente.</li>
+<li><strong>Cada sub-bot tiene lo suyo:</strong> nombre, personalidad, objetivo, documentos, presupuesto y modelo de IA.</li>
+<li><strong>Asistentes privados:</strong> podés tener sub-bots que solo te hablan a vos, por ejemplo para llevar el registro de tus proyectos.</li>
 </ul>
 <h2 id="mac-funciones-principales">Funciones principales</h2>
 <ul>
 <li><strong>Respuestas con IA:</strong> contesta de forma natural, en mensajes cortos, como una persona del equipo.</li>
+<li><strong>Negocios o rubros:</strong> agrupá tus sub-bots por negocio, creá sub-bots directamente adentro de un negocio o mové uno de un negocio a otro.</li>
 <li><strong>Sub-bots:</strong> asistentes especializados, cada uno con su nombre, personalidad, objetivo y presupuesto (por ejemplo, uno para ventas y otro para soporte).</li>
+<li><strong>Reparto automático:</strong> decide solo qué asistente contesta, y se puede probar sin gastar.</li>
 <li><strong>Memoria de documentos:</strong> a cada sub-bot se le cargan archivos (texto, PDF, Word) y responde basándose en ellos, sin inventar.</li>
 <li><strong>Contactos y conversaciones:</strong> ficha de cada persona, historial completo y bandeja tipo WhatsApp Web.</li>
 <li><strong>Embudo de ventas:</strong> tablero para mover a cada cliente entre etapas.</li>
 <li><strong>Objetivos por chat:</strong> muestra qué se consiguió en cada conversación, qué falta y cuál es el siguiente paso.</li>
-<li><strong>Avisos al dueño:</strong> resumen diario, alertas y reclamos derivados a tu WhatsApp.</li>
-<li><strong>Chat para tu página web:</strong> la misma IA atiende un chat en tu sitio para quien no usa WhatsApp.</li>
-<li><strong>Gastos:</strong> detalle por mensaje, por día y por mes, descargable.</li>
+<li><strong>Avisos al dueño:</strong> resumen diario, alertas, ideas nuevas y reclamos derivados a tu WhatsApp.</li>
+<li><strong>Chat para tu página web:</strong> la misma IA atiende un chat en tu sitio para quien no usa WhatsApp; le pide el teléfono para que tu equipo lo llame. Tiene límites diarios para cuidar el gasto.</li>
+<li><strong>Gastos:</strong> detalle por mensaje, por día y por mes, separado por negocio y por sub-bot, descargable.</li>
 <li><strong>Diagnóstico:</strong> muestra paso a paso qué pasó con cada mensaje para encontrar fallas.</li>
+</ul>
+<h2 id="mac-crm">CRM ordenado por negocio</h2>
+<ul>
+<li><strong>Origen de cada contacto:</strong> una columna te dice si escribió directo al número, si vino desde tu página (por el botón de WhatsApp o por el chat), desde un anuncio de Meta, si buscó a un sub-bot en particular o si lo contactaste vos.</li>
+<li><strong>Conversaciones separadas:</strong> las del bot principal y las de cada sub-bot, en pestañas, y con filtro por negocio. Se asignan solas según quién atendió.</li>
+<li><strong>Un cliente, varios asistentes:</strong> si una persona necesita cosas de dos o tres sub-bots, figura en todos los que correspondan, no en uno solo.</li>
+<li><strong>Gastos por negocio:</strong> cuánto consume cada negocio y cada sub-bot hoy, en el mes y en total, para saber el costo real de cada uno.</li>
 </ul>
 <h2 id="mac-como-funciona">Cómo funciona</h2>
 <p>La app se instala en tu Mac y se conecta a WhatsApp por la vía oficial de Meta. Cuando alguien escribe, el bot decide qué asistente lo atiende, arma la respuesta con IA y la envía. Todo queda guardado en tu Mac.</p>
@@ -63,7 +90,8 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 <li>Conectar el número de WhatsApp de la empresa a la API oficial de Meta (se necesita una cuenta de Meta Business).</li>
 <li>Cargar en la app los datos de conexión de Meta (quedan guardados cifrados en la Mac).</li>
 <li>Elegir el proveedor de IA y cargar su clave (por ejemplo OpenAI).</li>
-<li>Definir la personalidad del asistente y, si querés, crear sub-bots con su objetivo y sus documentos.</li>
+<li>Definir la personalidad del bot principal.</li>
+<li>Crear tus negocios y, adentro de cada uno, sus sub-bots con su objetivo y sus documentos.</li>
 <li>Cargar tu número personal como "dueño" para recibir avisos.</li>
 <li>Abrir la app, encender el bot y probarlo escribiéndole desde otro celular.</li>
 </ol>
@@ -80,10 +108,13 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 <li><strong>Documentos para la memoria:</strong> texto, PDF y Word.</li>
 <li><strong>Datos:</strong> quedan en tu Mac, en una base de datos local. Las claves se guardan cifradas.</li>
 <li><strong>Internet:</strong> necesaria para recibir y enviar mensajes.</li>
-<li><strong>Versión:</strong> 1.6.1.</li>
+<li><strong>Versión:</strong> 1.6.2.</li>
 </ul>
 <h2 id="mac-preguntas-frecuentes">Preguntas frecuentes</h2>
 <p><strong>¿Cuánto cuesta?</strong> Consultanos por WhatsApp y te contamos. Además, el uso de IA y de Meta tiene un costo por mensaje que la app muestra en detalle.</p>
+<p><strong>¿Puedo usar un solo número para varios negocios?</strong> Sí. El bot principal recibe a todos y cada negocio tiene sus sub-bots. En el CRM ves todo junto o filtrado por negocio.</p>
+<p><strong>¿Cómo sé de dónde vino cada cliente?</strong> La app lo detecta sola: número directo, página web, chat de la página, anuncio de Meta, búsqueda de un sub-bot o contacto tuyo. Lo ves en una columna de Contactos.</p>
+<p><strong>¿Un cliente puede hablar con más de un asistente?</strong> Sí, y aparece en todos los que lo atendieron.</p>
 <p><strong>¿Necesito tener la Mac prendida?</strong> Sí. El bot atiende mientras la Mac está prendida y la app abierta.</p>
 <p><strong>¿Mis datos y los de mis clientes dónde quedan?</strong> En tu Mac. Las claves se guardan cifradas.</p>
 <p><strong>¿Puede escribirle primero a un cliente?</strong> Sí, pero si la persona no escribió en las últimas 24 horas, WhatsApp exige usar una plantilla aprobada por Meta.</p>
@@ -99,6 +130,7 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 </ul>
 <h2 id="mac-novedades">Novedades</h2>
 <ul>
+<li><strong>Versión 1.6.2:</strong> negocios o rubros para agrupar sub-bots, origen de cada contacto en el CRM, conversaciones y gastos separados por negocio y por sub-bot, y un cliente puede estar en varios sub-bots a la vez.</li>
 <li>Versión para Mac.</li>
 <li>Chat para la página web.</li>
 <li>Tono más cordial en todas las respuestas.</li>
