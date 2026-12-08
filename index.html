@@ -98,7 +98,7 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
 .menu-btn{display:none}
 @media(max-width:640px){
   form{padding:22px}
-  header{flex-wrap:wrap;padding:10px 0 0;gap:0}
+  header{flex-wrap:wrap;padding:10px 0 0;gap:0;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(2,6,19,.97)}
   header .brand{padding:0 5vw 8px}
   nav{display:flex;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:6px 5vw 10px;border-top:1px solid var(--line)}
   nav::-webkit-scrollbar{display:none}
@@ -477,9 +477,28 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
 });
 </script>
 <script>
-(function(){const links=[...document.querySelectorAll('#menu a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-function mark(){let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<160)cur=sc;}links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;a.classList.toggle('act',!!on);if(on&&window.innerWidth<=640){a.scrollIntoView({block:'nearest',inline:'center'});}});}
-let t;window.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(mark,80);},{passive:true});mark();})();
+(function(){
+  const nav=document.getElementById('menu');
+  const links=[...nav.querySelectorAll('a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let actual=null;
+  function marcar(id){
+    if(id===actual)return; actual=id;
+    links.forEach(a=>{
+      const on=a.getAttribute('href')==='#'+id;
+      a.classList.toggle('act',on);
+      // Solo mueve la tira de arriba (horizontal); nunca la página.
+      if(on&&window.innerWidth<=640){
+        const x=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;
+        nav.scrollTo({left:Math.max(0,x),behavior:'smooth'});
+      }
+    });
+  }
+  const obs=new IntersectionObserver(ents=>{
+    ents.forEach(en=>{if(en.isIntersecting)marcar(en.target.id);});
+  },{rootMargin:'-120px 0px -60% 0px',threshold:0});
+  secs.forEach(sc=>obs.observe(sc));
+})();
 </script>
 </body>
 </html>
