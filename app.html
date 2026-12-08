@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sinergia IA · Panel de ideas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#020613">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020613;
+  --card:#0a1333;
+  --line:rgba(34,216,245,.18);
+  --txt:#f5f7ff;
+  --muted:#9aa6cf;
+  --cyan:#22d8f5;
+  --violet:#8b5cf6;
+  --gold:#facc15;
+  --grad:linear-gradient(90deg,#22d8f5,#8b5cf6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(2,6,19,.95);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-family:Orbitron,system-ui,sans-serif;font-weight:700;letter-spacing:.04em;font-size:1rem}
+.brand img{width:36px;height:36px;border-radius:9px}
+#count{color:var(--muted);font-size:.9rem}
+main{padding:20px 5vw;max-width:820px;margin:0 auto}
+.panel{background:linear-gradient(180deg,var(--card),#060d26);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;margin-bottom:20px}
+.panel h2{font-family:Orbitron,sans-serif;font-size:.9rem;color:var(--cyan);font-weight:600;letter-spacing:.05em}
+input,select,textarea,button{font:inherit;border-radius:10px;border:1px solid rgba(34,216,245,.25);background:#030a20;color:var(--txt);padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+textarea{min-height:80px;resize:vertical}
+button{cursor:pointer}
+.primary{background:var(--grad);border:0;color:#020613;font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input{flex:1;min-width:180px}
+.item{list-style:none;background:linear-gradient(180deg,var(--card),#060d26);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.tag{font-size:.75rem;background:rgba(139,92,246,.18);color:#d6c8ff;border:1px solid rgba(139,92,246,.4);padding:3px 10px;border-radius:999px}
+.item p{color:var(--muted);font-size:.95rem;white-space:pre-wrap}
+.item small{color:var(--muted);font-size:.8rem;display:block;margin:6px 0 10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.del{background:transparent;color:#ff8a9a;border:1px solid rgba(255,138,154,.35)}
+.vacio{color:var(--muted);text-align:center;padding:30px;list-style:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><img src="assets/icon-192.png" alt="">SINERGIA IA</div>
+  <span id="count"></span>
+</header>
+
+<main>
+  <form id="nueva" class="panel">
+    <h2>NUEVA IDEA O PROYECTO</h2>
+    <input name="nombre" required placeholder="Nombre de la idea o de la persona">
+    <input name="contacto" required placeholder="Contacto (WhatsApp o email)">
+    <select name="tipo">
+      <option>Idea de app</option>
+      <option>Startup</option>
+      <option>Cita</option>
+      <option>Automatización con IA</option>
+    </select>
+    <textarea name="descripcion" required placeholder="Descripción, problema que resuelve, etapa..."></textarea>
+    <select name="estado">
+      <option>Nueva</option>
+      <option>En análisis</option>
+      <option>En desarrollo</option>
+      <option>Lanzada</option>
+      <option>Descartada</option>
+    </select>
+    <button class="primary" type="submit">Agregar</button>
+  </form>
+
+  <div class="toolbar">
+    <input id="buscar" type="search" placeholder="Buscar por nombre, contacto o descripción">
+    <select id="filtro">
+      <option value="">Todos los estados</option>
+      <option>Nueva</option>
+      <option>En análisis</option>
+      <option>En desarrollo</option>
+      <option>Lanzada</option>
+      <option>Descartada</option>
+    </select>
+    <button id="exportar" type="button">Exportar respaldo</button>
+  </div>
+
+  <ul id="lista"></ul>
+</main>
+
+<script>
+const KEY = "sinergia-ideas";
+const ESTADOS = ["Nueva", "En análisis", "En desarrollo", "Lanzada", "Descartada"];
+let ideas = [];
+try { ideas = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { ideas = []; }
+
+const $ = (id) => document.getElementById(id);
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function guardar() {
+  localStorage.setItem(KEY, JSON.stringify(ideas));
+  render();
+}
+
+function render() {
+  const q = $("buscar").value.trim().toLowerCase();
+  const f = $("filtro").value;
+  const visibles = ideas.filter(i =>
+    (!f || i.estado === f) &&
+    (!q || (i.nombre + " " + i.contacto + " " + i.descripcion).toLowerCase().includes(q))
+  );
+  $("count").textContent = `${ideas.length} en total`;
+  $("lista").innerHTML = visibles.length ? visibles.map(i => `
+    <li class="item">
+      <div class="head"><strong>${esc(i.nombre)}</strong><span class="tag">${esc(i.tipo)}</span></div>
+      <p>${esc(i.descripcion)}</p>
+      <small>Contacto: ${esc(i.contacto)} · Cargada: ${new Date(i.creada).toLocaleDateString("es-AR")}</small>
+      <div class="row">
+        <select data-estado="${i.id}">
+          ${ESTADOS.map(e => `<option ${e === i.estado ? "selected" : ""}>${e}</option>`).join("")}
+        </select>
+        <button class="del" data-del="${i.id}" type="button">Eliminar</button>
+      </div>
+    </li>`).join("") : `<li class="vacio">No hay ideas para mostrar.</li>`;
+}
+
+$("nueva").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  ideas.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    nombre: f.get("nombre").trim(),
+    contacto: f.get("contacto").trim(),
+    tipo: f.get("tipo"),
+    descripcion: f.get("descripcion").trim(),
+    estado: f.get("estado"),
+    creada: Date.now()
+  });
+  e.target.reset();
+  guardar();
+});
+
+$("lista").addEventListener("change", (e) => {
+  const id = e.target.dataset.estado;
+  if (!id) return;
+  const idea = ideas.find(i => i.id === id);
+  if (idea) { idea.estado = e.target.value; guardar(); }
+});
+
+$("lista").addEventListener("click", (e) => {
+  const id = e.target.dataset.del;
+  if (!id) return;
+  if (confirm("¿Eliminar esta idea? No se puede deshacer.")) {
+    ideas = ideas.filter(i => i.id !== id);
+    guardar();
+  }
+});
+
+$("buscar").addEventListener("input", render);
+$("filtro").addEventListener("change", render);
+
+$("exportar").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(ideas, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `sinergia-ideas-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+render();
+</script>
+</body>
+</html>

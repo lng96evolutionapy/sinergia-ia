@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinergia IA: convertimos tu idea en app o startup</title>
+<meta name="description" content="Sinergia IA ayuda a personas con ideas de apps y startups a validarlas, desarrollarlas y lanzarlas con IA.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<meta name="theme-color" content="#020613">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020613;
+  --bg2:#060d26;
+  --card:#0a1333;
+  --line:rgba(34,216,245,.18);
+  --txt:#f5f7ff;
+  --muted:#9aa6cf;
+  --cyan:#22d8f5;
+  --violet:#8b5cf6;
+  --gold:#facc15;
+  --grad:linear-gradient(90deg,#22d8f5,#8b5cf6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:inherit}
+h1,h2,h3,.brand{font-family:Orbitron,system-ui,sans-serif;letter-spacing:.04em}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;position:sticky;top:0;background:rgba(2,6,19,.92);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:10px}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:.92rem}
+nav a:hover{color:var(--cyan)}
+
+.hero{padding:70px 6vw 80px;text-align:center;background:var(--bg)}
+.hero img.logo{width:min(560px,90vw);height:auto;margin:0 auto 34px;display:block;background:transparent;border:0;box-shadow:none}
+.hero h1{font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.25;max-width:840px;margin:0 auto 18px;font-weight:700}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 34px;font-size:1.08rem}
+
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;text-decoration:none;margin:6px;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn-main{background:var(--grad);color:#020613}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid rgba(34,216,245,.45)}
+.btn-ghost:hover{box-shadow:0 0 18px rgba(34,216,245,.25)}
+
+section{padding:72px 6vw}
+section h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin-bottom:10px;font-size:1rem;color:var(--txt)}
+.card p{color:var(--muted);font-size:.95rem}
+.num{font-family:Orbitron,sans-serif;font-size:1.5rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.card.dest{border-color:rgba(250,204,21,.35)}
+.card.dest .ico{color:var(--gold);font-size:1.3rem;margin-bottom:6px}
+
+form{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:32px;max-width:680px;margin:0 auto;display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:.92rem;color:var(--muted)}
+input,textarea{background:#030a20;border:1px solid rgba(34,216,245,.25);color:var(--txt);border-radius:10px;padding:12px;font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,216,245,.15)}
+textarea{min-height:120px;resize:vertical}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;background:#030a20;border:1px solid rgba(34,216,245,.25);padding:10px 14px;border-radius:10px;color:var(--txt);cursor:pointer}
+.radios input{width:auto}
+.full{grid-column:1/-1}
+.submit{background:var(--grad);color:#020613;border:0;padding:15px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.aviso{color:var(--muted);font-size:.85rem;text-align:center}
+
+footer{text-align:center;color:var(--muted);padding:40px 6vw;border-top:1px solid var(--line);font-size:.88rem}
+footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.06em}
+@media(max-width:640px){nav{display:none}form{padding:22px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top"><img src="assets/icon-192.png" alt="">SINERGIA IA</a>
+  <nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <img class="logo" src="assets/logo-web.png" alt="Sinergia IA: cerebro con un bucle infinito de conexiones de luz">
+  <h1>¿Tenés una idea de app o una startup? La convertimos en realidad con <em>IA</em></h1>
+  <p>Te ayudamos a validar tu idea, planificarla y desarrollarla, desde el primer boceto hasta el lanzamiento.</p>
+  <a class="btn btn-main" href="#contacto" onclick="setTipo('Tengo una idea de app')">Enviar mi idea</a>
+  <a class="btn btn-ghost" href="#contacto" onclick="setTipo('Solicitar cita')">Pedir una cita</a>
+</div>
+
+<section id="servicios">
+  <h2>Qué hacemos</h2>
+  <p class="sub">Acompañamos a personas con ideas y a fundadores de startups en cada etapa.</p>
+  <div class="grid">
+    <div class="card"><h3>Validación de ideas</h3><p>Analizamos si tu idea tiene mercado, quién la usaría y qué problema resuelve.</p></div>
+    <div class="card"><h3>Desarrollo de apps</h3><p>Creamos apps web y móviles, con diseño pensado para el usuario final.</p></div>
+    <div class="card"><h3>Acompañamiento para startups</h3><p>Planificación de producto, prioridades y pasos concretos para crecer.</p></div>
+    <div class="card"><h3>Automatización con IA</h3><p>Bots de atención, asistentes y herramientas que ahorran tiempo a tu negocio.</p></div>
+  </div>
+</section>
+
+<section id="proceso">
+  <h2>Cómo trabajamos</h2>
+  <p class="sub">Tres pasos simples para pasar de la idea a un producto real.</p>
+  <div class="grid">
+    <div class="card"><div class="num">01</div><h3>Contanos tu idea</h3><p>Completá el formulario o pedí una cita. Sin costo ni compromiso.</p></div>
+    <div class="card"><div class="num">02</div><h3>Validamos y planificamos</h3><p>Definimos alcance, tiempos y un primer plan de trabajo.</p></div>
+    <div class="card"><div class="num">03</div><h3>Desarrollamos y lanzamos</h3><p>Construimos la solución y te acompañamos en el lanzamiento.</p></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Hablemos</h2>
+  <p class="sub">Contanos tu idea o pedí una cita. Al enviar, se abre WhatsApp con tu mensaje listo para mandar.</p>
+  <form id="form">
+    <label>Nombre
+      <input name="nombre" required placeholder="Tu nombre">
+    </label>
+    <label>Cómo te contactamos (WhatsApp o email)
+      <input name="contacto" required placeholder="Ej: 351 555 5555 o tu@email.com">
+    </label>
+    <div class="full">
+      <span style="color:var(--muted);font-size:.92rem">¿Qué necesitás?</span>
+      <div class="radios" style="margin-top:8px">
+        <label><input type="radio" name="tipo" value="Tengo una idea de app" checked> Tengo una idea de app</label>
+        <label><input type="radio" name="tipo" value="Tengo una startup"> Tengo una startup</label>
+        <label><input type="radio" name="tipo" value="Solicitar cita"> Solicitar cita</label>
+      </div>
+    </div>
+    <label>Fecha preferida para la cita (opcional)
+      <input type="date" name="fecha">
+    </label>
+    <label class="full">Contanos tu idea o tu consulta
+      <textarea name="descripcion" required placeholder="Qué problema resuelve, para quién es, en qué etapa está..."></textarea>
+    </label>
+    <button class="submit full" type="submit">Enviar por WhatsApp</button>
+    <p class="aviso full">Tus datos solo se usan para responderte.</p>
+  </form>
+</section>
+
+<footer>
+  <strong>SINERGIA IA</strong><br>
+  Convertimos ideas en apps y startups con inteligencia artificial · 2026
+</footer>
+
+<script>
+// Reemplazá por tu número con código de país, sin + ni espacios. Ej: 5493510000000
+const WHATSAPP_NUMBER = "5493516760000";
+
+function setTipo(valor){
+  const radio = document.querySelector(`input[name="tipo"][value="${valor}"]`);
+  if(radio) radio.checked = true;
+}
+
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (WHATSAPP_NUMBER.includes("XXX")) {
+    alert("Falta configurar el número de WhatsApp en index.html.");
+    return;
+  }
+  const f = new FormData(e.target);
+  let msg = `Hola, soy ${f.get("nombre")}.\nQuiero: ${f.get("tipo")}\nContacto: ${f.get("contacto")}\n`;
+  if (f.get("fecha")) msg += `Fecha preferida: ${f.get("fecha")}\n`;
+  msg += `\n${f.get("descripcion")}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+});
+</script>
+</body>
+</html>
