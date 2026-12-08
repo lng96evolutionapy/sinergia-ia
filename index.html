@@ -81,6 +81,10 @@ textarea{min-height:120px;resize:vertical}
 .plat{font-size:.82rem;color:var(--muted)}
 .prod a.more{margin-top:auto;color:var(--cyan);font-weight:600;text-decoration:none}
 .nota{color:var(--muted);font-size:.88rem;margin-top:20px;text-align:center}
+.steps{counter-reset:st;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.steps .card{position:relative;padding-top:52px}
+.steps .card::before{counter-increment:st;content:counter(st,decimal-leading-zero);position:absolute;top:18px;left:24px;font-family:Orbitron,sans-serif;font-weight:800;font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lema{margin:30px auto 0;max-width:760px;text-align:center;font-size:1.15rem;color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(180deg,var(--card),var(--bg2))}
 footer{text-align:center;color:var(--muted);padding:40px 6vw;border-top:1px solid var(--line);font-size:.88rem}
 footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.06em}
 @media(max-width:640px){nav{display:none}form{padding:22px}}
@@ -119,6 +123,7 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
   <a class="brand" href="#top"><img src="assets/icon-192.png" alt="">SINERGIA IA</a>
   <nav>
     <a href="#servicios">Servicios</a>
+    <a href="#startups">Startups</a>
     <a href="#productos">Productos</a>
     <a href="#proceso">Cómo trabajamos</a>
     <a href="#contacto">Contacto</a>
@@ -145,6 +150,21 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
     <div class="card"><h3>Acompañamiento para startups</h3><p>Planificación de producto, prioridades y pasos concretos para crecer.</p></div>
     <div class="card"><h3>Automatización con IA</h3><p>Bots de atención, asistentes y herramientas que ahorran tiempo a tu negocio.</p></div>
   </div>
+</section>
+
+<section id="startups">
+  <h2>Para startups</h2>
+  <p class="sub">Te acompañamos desde la idea hasta tener tu producto funcionando.</p>
+  <div class="steps">
+    <div class="card"><h3>Ordenamos la idea</h3><p>Definimos qué problema resuelve, para quién es y qué tiene que hacer la primera versión.</p></div>
+    <div class="card"><h3>Armamos el prototipo</h3><p>Una primera versión que funciona (MVP), para mostrarla y probarla con usuarios reales.</p></div>
+    <div class="card"><h3>Desarrollamos la app</h3><p>Web, iPhone y Android, o de escritorio para Mac y Windows, según lo que necesite tu negocio.</p></div>
+    <div class="card"><h3>Le sumamos inteligencia artificial</h3><p>Asistentes que atienden por WhatsApp, lectura automática de tickets y documentos, resúmenes y automatizaciones.</p></div>
+    <div class="card"><h3>La publicamos</h3><p>Página web con dominio propio, subida a App Store y Play Store, y actualizaciones automáticas.</p></div>
+    <div class="card"><h3>Te acompañamos después</h3><p>Mejoras, correcciones y nuevas funciones a medida que tu startup crece.</p></div>
+  </div>
+  <p class="lema">Somos el equipo técnico de tu startup: vos ponés la idea, nosotros la convertimos en un producto real con inteligencia artificial.</p>
+  <p style="text-align:center;margin-top:24px"><a class="btn btn-main" href="#contacto" onclick="setTipo('Tengo una startup')">Contanos tu startup</a></p>
 </section>
 
 <section id="productos">
