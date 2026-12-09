@@ -142,6 +142,17 @@ section{scroll-margin-top:80px}
 .chat-form button:disabled,.chat-form input:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:640px){.chat-box{right:12px;bottom:12px}}
 
+.priv-num{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 30px;flex-wrap:wrap;text-align:left}
+.priv-num b{font-size:72px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.priv-num span{font-size:18px;color:var(--txt);max-width:260px}
+.locks{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:640px;margin:0 auto 34px}
+.locks div{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.02)}
+@media(max-width:640px){.locks{grid-template-columns:repeat(7,1fr);gap:6px}.locks div{font-size:15px;border-radius:9px}.priv-num b{font-size:56px}}
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.modos .card h3{display:flex;align-items:center;gap:10px}
+.modos ul{margin:10px 0 0 18px;color:var(--mut,inherit)}
+.modos li{margin:4px 0}
+@media(max-width:760px){.modos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -155,6 +166,8 @@ section{scroll-margin-top:80px}
     <a href="#negocios">Negocios</a>
     <a href="#asesoramiento">Asesoramiento</a>
     <a href="#productos">Productos</a>
+    <a href="#privacidad">Privacidad</a>
+    <a href="#sistemas">Sistemas</a>
     <a href="#proceso">Cómo trabajamos</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -278,6 +291,30 @@ section{scroll-margin-top:80px}
     </div>
   </div>
   <p class="nota">↻ Nuestros productos se actualizan cada tanto con mejoras nuevas. No se descargan desde la web: los explicamos y configuramos con vos.</p>
+</section>
+
+<section id="privacidad">
+  <h2>Privacidad</h2>
+  <p class="sub">Además de nuestros productos, desarrollamos soluciones a medida para empresas. Esos trabajos son privados: no los mostramos porque pertenecen a nuestros clientes.</p>
+  <div class="priv-num"><b>14</b><span>proyectos privados desarrollados para empresas</span></div>
+  <div class="locks" aria-hidden="true"><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div></div>
+  <div class="grid">
+    <div class="card"><h3>Tu proyecto es tuyo</h3><p>No publicamos tu proyecto ni nombramos a tu empresa sin tu permiso.</p></div>
+    <div class="card"><h3>Lo que vemos, queda entre nosotros</h3><p>La información de tu negocio que conocemos mientras trabajamos se usa solo para tu proyecto.</p></div>
+    <div class="card"><h3>Te lo contamos en persona</h3><p>Si querés saber qué tipo de soluciones armamos, te lo contamos en una charla, sin dar nombres de clientes.</p></div>
+  </div>
+</section>
+
+<section id="sistemas">
+  <h2>Conectados o 100% autónomos</h2>
+  <p class="sub">Cada sistema lo armamos según lo que necesites: conectado al mundo o completamente independiente, trabajando solo para vos.</p>
+  <div class="modos">
+    <div class="card"><h3>🌐 Conectados al mundo</h3><p>Se comunican con todo lo que tu negocio ya usa.</p>
+      <ul><li>WhatsApp, tu página web, correo y redes.</li><li>Datos en la nube, disponibles desde cualquier lugar.</li><li>Ideal para atender clientes, vender y trabajar en equipo.</li></ul></div>
+    <div class="card"><h3>🔒 100% autónomos</h3><p>No están conectados con nadie: trabajan únicamente con la persona que los adquiere.</p>
+      <ul><li>Si querés, funcionan sin internet: ni siquiera hace falta estar conectado.</li><li>Funcionan en tu propio equipo.</li><li>Tu información no sale de ahí ni pasa por terceros.</li><li>Ideal para datos sensibles o procesos internos.</li></ul></div>
+  </div>
+  <p style="text-align:center;margin-top:24px"><a class="btn btn-main" href="#contacto" onclick="setTipo('Solicitar cita')">Contanos qué necesitás</a></p>
 </section>
 
 <section id="proceso">
