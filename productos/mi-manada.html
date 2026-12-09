@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Manada · Sinergia IA</title><meta name="description" content="Una app para cuidar a tus mascotas: su salud, su rutina y una comunidad de dueños y rescatistas.">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020613;--card:#0a1333;--line:rgba(34,216,245,.18);--txt:#f5f7ff;--muted:#9aa6cf;--cyan:#22d8f5;--violet:#8b5cf6;--grad:linear-gradient(90deg,#22d8f5,#8b5cf6)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+a{color:var(--cyan)}header{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(2,6,19,.95);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.04em;color:var(--txt);text-decoration:none}.brand img{width:36px;height:36px;border-radius:9px}
+.back{color:var(--muted);text-decoration:none;font-size:.92rem}
+.hero{padding:48px 6vw 28px;border-bottom:1px solid var(--line)}.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:10px}
+.hero p{color:var(--muted);max-width:720px;font-size:1.08rem}.badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.badge{font-size:.8rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:#c9d3ff}.badge.est{border-color:rgba(37,211,102,.5);color:#7ef0a8}
+.upd{display:inline-block;font-size:.85rem;color:#facc15;margin-bottom:18px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;background:#25d366;color:#04210f}
+.wrap{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:36px 6vw 80px}
+nav.idx{position:sticky;top:90px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+nav.idx b{font-family:Orbitron,sans-serif;font-size:.8rem;letter-spacing:.08em;color:var(--cyan);display:block;margin-bottom:10px}
+nav.idx a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.93rem}nav.idx a:hover{color:var(--txt)}
+article h2{font-family:Orbitron,sans-serif;font-size:1.15rem;margin:34px 0 12px;padding-top:6px;color:var(--txt);scroll-margin-top:90px}article h2:first-child{margin-top:0}
+article p,article li{color:#cdd5f5}article p{margin-bottom:10px}article ul,article ol{padding-left:22px;display:grid;gap:6px}article strong{color:var(--txt)}
+
+.tabs{display:flex;gap:10px;padding:26px 6vw 0;border-bottom:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--line);border-bottom:none;color:var(--muted);padding:12px 22px;border-radius:12px 12px 0 0;font:inherit;font-weight:600;cursor:pointer}
+.tab svg{width:22px;height:22px}.tab.on{background:var(--card);color:var(--txt);border-color:rgba(34,216,245,.45)}
+.pane{display:none}.pane.on{display:grid}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line);font-size:.88rem}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav.idx{position:static}}
+</style></head><body>
+<header><a class="brand" href="../index.html"><img src="../assets/icon-192.png" alt="">SINERGIA IA</a><a class="back" href="../index.html#productos">← Todos los productos</a></header>
+<section class="hero"><h1>Mi Manada</h1><p>Una app para cuidar a tus mascotas: su salud, su rutina y una comunidad de dueños y rescatistas.</p>
+<div class="badges"><span class="badge est">En prueba</span><span class="badge">iPhone (versión de prueba) · Android próximamente</span><span class="badge">Versión 1.0</span></div>
+<span class="upd">↻ Se actualiza cada tanto con mejoras nuevas</span><br>
+<a class="btn" href="https://wa.me/5493516760000?text=Hola,%20les%20escribo%20desde%20la%20web%20de%20Sinergia%20y%20quiero%20consultar%20por%20Mi%20Manada" target="_blank" rel="noopener">Consultar por WhatsApp</a></section>
+<div class="tabs"><button class="tab on" data-p="p-iphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>iPhone</button></div><div class="wrap pane on" id="p-iphone"><nav class="idx"><b>ÍNDICE</b><a href="#iphone-para-que-sirve">Para qué sirve</a><a href="#iphone-funciones-principales">Funciones principales</a><a href="#iphone-como-funciona">Cómo funciona</a><a href="#iphone-como-se-configura">Cómo se configura</a><a href="#iphone-ficha-tecnica">Ficha técnica</a><a href="#iphone-preguntas-frecuentes">Preguntas frecuentes</a><a href="#iphone-limitaciones">Limitaciones</a><a href="#iphone-novedades">Novedades</a></nav><article><h2 id="iphone-para-que-sirve">Para qué sirve</h2>
+<ul>
+<li>Tener toda la información de cada mascota en un solo lugar.</li>
+<li>No olvidarte de vacunas, desparasitaciones ni controles veterinarios.</li>
+<li>Registrar el día a día: comida, agua, paseos e higiene.</li>
+<li>Ayudar a encontrar mascotas perdidas y conectar con la comunidad.</li>
+</ul>
+<h2 id="iphone-funciones-principales">Funciones principales</h2>
+<ul>
+<li><strong>Ficha de cada mascota:</strong> nombre, especie, raza, fecha de nacimiento, peso y foto.</li>
+<li><strong>Mi Bitácora:</strong> registro diario de agua, comida, paseos, higiene y observaciones.</li>
+<li><strong>Centro Médico y Carnet de Salud:</strong> vacunas, desparasitaciones, pipetas, controles, historial clínico y documentos.</li>
+<li><strong>Medicamentos y recordatorios:</strong> avisos para tratamientos y controles.</li>
+<li><strong>Estadísticas:</strong> seguimiento del peso y la rutina.</li>
+<li><strong>Alertas de la Manada y Buscar Mascota:</strong> avisos de mascotas perdidas y avistajes.</li>
+<li><strong>Paseos:</strong> seguimiento de paseos y perfiles de paseadores.</li>
+<li><strong>Servicios y Pet Friendly:</strong> veterinarias, comercios y lugares que aceptan mascotas.</li>
+<li><strong>Ranking de alimentos y Ranking de rescatistas.</strong></li>
+<li><strong>Mi Red Social:</strong> perfil y comunidad de dueños.</li>
+</ul>
+<h2 id="iphone-como-funciona">Cómo funciona</h2>
+<p>Creás tu cuenta, cargás a tus mascotas y desde ahí vas registrando su salud y su rutina. La app te recuerda lo que viene y te conecta con la comunidad, los servicios y los lugares pet friendly cerca tuyo.</p>
+<h2 id="iphone-como-se-configura">Cómo se configura</h2>
+<ol>
+<li>Crear una cuenta en la app.</li>
+<li>Agregar cada mascota con sus datos y una foto.</li>
+<li>Cargar en el Carnet de Salud las vacunas y controles que ya tiene.</li>
+<li>Activar los recordatorios y las notificaciones.</li>
+<li>Usar la Bitácora todos los días para llevar la rutina.</li>
+</ol>
+<h2 id="iphone-ficha-tecnica">Ficha técnica</h2>
+<ul>
+<li><strong>Plataforma:</strong> iPhone (versión de prueba). Android en preparación.</li>
+<li><strong>Versión:</strong> 1.0 (diciembre 2026).</li>
+<li><strong>Idioma:</strong> español.</li>
+<li><strong>Datos:</strong> se guardan en la nube y se sincronizan entre dispositivos.</li>
+<li><strong>Requisitos:</strong> conexión a internet y una cuenta en la app.</li>
+</ul>
+<h2 id="iphone-preguntas-frecuentes">Preguntas frecuentes</h2>
+<p><strong>¿Cuánto cuesta?</strong> Consultanos por WhatsApp y te contamos.</p>
+<p><strong>¿Puedo cargar varias mascotas?</strong> Sí, cada una tiene su propia ficha.</p>
+<p><strong>¿Mis datos se comparten?</strong> No se comparten con terceros sin tu autorización.</p>
+<p><strong>¿Puedo borrar mi cuenta?</strong> Sí, desde Ajustes → Eliminar mi cuenta.</p>
+<p><strong>¿Sirve si se me pierde mi mascota?</strong> Sí, podés publicar una alerta para que la comunidad la ayude a buscar.</p>
+<p><strong>¿Está para Android?</strong> Todavía no: por ahora está en prueba en iPhone y la versión de Android viene en camino.</p>
+<h2 id="iphone-limitaciones">Limitaciones</h2>
+<ul>
+<li>Está en etapa de prueba: algunas secciones todavía se están puliendo.</li>
+<li>Necesita internet para sincronizar los datos.</li>
+<li>No reemplaza la consulta con el veterinario.</li>
+</ul>
+<h2 id="iphone-novedades">Novedades</h2>
+<ul>
+<li>Versión para iPhone en prueba, con ícono y pantalla de carga nuevos.</li>
+<li>Recordatorios diarios y más seguridad en las cuentas.</li>
+<li>Datos en la nube para usarlos desde cualquier dispositivo.</li>
+<li>Auditoría integral y correcciones (diciembre 2026).</li>
+</ul></article></div>
+<footer><p style="margin-bottom:12px"><a href="../index.html">Inicio</a> · <a href="../index.html#productos">Todos los productos</a> · <a href="../index.html#contacto">Contacto</a></p>SINERGIA IA · Este producto no se descarga desde la web: lo explicamos y configuramos con vos.</footer>
+<script>document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.pane").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.p).classList.add("on");});</script></body></html>
