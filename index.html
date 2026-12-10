@@ -36,7 +36,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:.92rem}
 nav a:hover{color:var(--cyan)}
 
-.hero{padding:70px 6vw 80px;text-align:center;background:var(--bg)}
+.hero{padding:70px 6vw 80px;text-align:center;background:transparent}
 .hero img.logo{width:min(560px,90vw);height:auto;margin:0 auto 34px;display:block;background:transparent;border:0;box-shadow:none}
 .hero h1{font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.25;max-width:840px;margin:0 auto 18px;font-weight:700}
 .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -156,9 +156,12 @@ section{scroll-margin-top:80px}
 .expo{display:flex;align-items:center;gap:8px;margin:2px 0 12px;font-size:13px;color:var(--txt)}
 .expo i{display:inline-block;width:18px;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
 .expo i.on{background:var(--c,#f5b942)}
+#puntos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+body>*:not(#puntos):not(header):not(.wa-float):not(.chat-float):not(.chat-box){position:relative;z-index:1}
 </style>
 </head>
 <body>
+<canvas id="puntos" aria-hidden="true"></canvas>
 
 <header>
   <a class="brand" href="#top"><img src="assets/icon-192.png" alt="">SINERGIA IA</a>
@@ -566,6 +569,58 @@ new IntersectionObserver(e=>document.body.classList.toggle('cta-vis',e[0].isInte
 <script>
 // Siempre busca la versión nueva de la página (si no hay internet, usa la copia guardada).
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}
+</script>
+<script>
+/* (Claude) Fondo de puntos de Sinergia: se mueven al scrollear, en compu y celular. */
+(function(){
+  const cv=document.getElementById('puntos'); if(!cv||!cv.getContext) return;
+  const ctx=cv.getContext('2d');
+  const quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,dpr=1,pts=[],sy=window.scrollY,vel=0,ult=sy,t0=performance.now(),run=true;
+  const C1=[34,216,245],C2=[139,92,246];
+  function mezcla(k){return C1.map((c,i)=>Math.round(c+(C2[i]-c)*k)).join(',');}
+  function armar(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=innerWidth; H=innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(W<700?42:90, (W*H)/(W<700?9000:14000)));
+    pts=Array.from({length:n},()=>{const z=0.25+Math.random()*0.95;return{
+      x:Math.random()*W, y:Math.random()*H*1.2, z,
+      r:0.7+z*1.7, k:Math.random(), dx:(Math.random()-.5)*0.12, dy:(Math.random()-.5)*0.08,
+      f:Math.random()*Math.PI*2, fs:0.6+Math.random()*1.4 }});
+  }
+  function cuadro(now){
+    if(!run) return;
+    const t=(now-t0)/1000;
+    vel+= (sy-ult-vel)*0.18; ult=sy;
+    ctx.clearRect(0,0,W,H);
+    const alto=H*1.2, pos=[];
+    for(const p of pts){
+      if(!quieto){ p.x+=p.dx + Math.sin(t*0.3+p.f)*0.04; p.y+=p.dy; }
+      if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;
+      let y=(p.y - sy*p.z*0.45) % alto; if(y<0)y+=alto; y-=H*0.1;
+      const x=p.x + (quieto?0: Math.sin(t*0.5+p.f)*6*p.z) + vel*p.z*0.08*Math.sin(p.f);
+      const brillo=0.35+0.35*(0.5+0.5*Math.sin(t*p.fs+p.f));
+      pos.push([x,y,p]);
+      ctx.beginPath(); ctx.fillStyle='rgba('+mezcla(p.k)+','+(brillo*(0.45+p.z*0.45)).toFixed(3)+')';
+      ctx.arc(x,y,p.r,0,Math.PI*2); ctx.fill();
+      if(p.z>0.9){ ctx.beginPath(); ctx.fillStyle='rgba('+mezcla(p.k)+',0.06)'; ctx.arc(x,y,p.r*4,0,Math.PI*2); ctx.fill(); }
+    }
+    const lim=W<700?95:130;
+    ctx.lineWidth=0.6;
+    for(let i=0;i<pos.length;i++){ for(let j=i+1;j<pos.length;j++){
+      const a=pos[i],b=pos[j], ddx=a[0]-b[0], ddy=a[1]-b[1], d=Math.hypot(ddx,ddy);
+      if(d<lim && Math.abs(a[2].z-b[2].z)<0.35){
+        ctx.strokeStyle='rgba('+mezcla((a[2].k+b[2].k)/2)+','+((1-d/lim)*0.18).toFixed(3)+')';
+        ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+      }}}
+    if(!quieto) requestAnimationFrame(cuadro);
+  }
+  addEventListener('scroll',()=>{sy=window.scrollY; if(quieto) requestAnimationFrame(cuadro);},{passive:true});
+  let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{armar(); if(quieto) requestAnimationFrame(cuadro);},200);});
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden; if(run&&!quieto) requestAnimationFrame(cuadro);});
+  armar(); requestAnimationFrame(cuadro);
+})();
 </script>
 </body>
 </html>
