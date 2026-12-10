@@ -109,7 +109,7 @@ footer strong{font-family:Orbitron,sans-serif;color:var(--txt);letter-spacing:.0
   nav::-webkit-scrollbar{display:none}
   nav a{margin:0;flex:0 0 auto;white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;color:var(--txt);background:rgba(10,19,51,.8)}
   nav a.act{background:var(--grad);color:#020613;border-color:transparent;font-weight:600}
-  .wa-float,.chat-float{width:50px;height:50px;right:14px}
+  .wa-float,.chat-float{width:50px;height:50px;right:22px}
   .wa-float{bottom:14px}.chat-float{bottom:74px}
   body{padding-bottom:130px}
   section{scroll-margin-top:110px}
@@ -158,11 +158,12 @@ section{scroll-margin-top:80px}
 .expo i.on{background:var(--c,#f5b942)}
 #puntos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 body>*:not(#puntos):not(header):not(.wa-float):not(.chat-float):not(.chat-box):not(.emblema){position:relative;z-index:1}
-.emblema{position:fixed;right:10px;bottom:156px;width:110px;z-index:19;background:none;border:0;padding:0;cursor:pointer;text-align:center;font:inherit;transition:transform .2s}
+.emblema{position:fixed;right:2px;bottom:154px;width:90px;z-index:19;background:none;border:0;padding:0;cursor:pointer;text-align:center;font:inherit;transition:transform .2s}
 .emblema:hover{transform:scale(1.06)}
-.emblema canvas{width:110px;height:110px;display:block}
-.emblema span{display:block;margin-top:-8px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.3px}
-@media(max-width:760px){.emblema{width:76px;right:4px;bottom:150px}.emblema canvas{width:76px;height:76px}.emblema span{font-size:9.5px;margin-top:-6px}}
+.emblema canvas{width:90px;height:90px;display:block}
+.emblema span{display:block;white-space:nowrap;margin-top:-7px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.3px}
+@media(max-width:760px){.emblema{width:76px;right:9px;bottom:150px}.emblema canvas{width:76px;height:76px}.emblema span{font-size:9.5px;margin-top:-6px}}
+@media(max-width:640px){.emblema{bottom:152px}}
 </style>
 </head>
 <body>
