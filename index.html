@@ -157,7 +157,12 @@ section{scroll-margin-top:80px}
 .expo i{display:inline-block;width:18px;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
 .expo i.on{background:var(--c,#f5b942)}
 #puntos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-body>*:not(#puntos):not(header):not(.wa-float):not(.chat-float):not(.chat-box){position:relative;z-index:1}
+body>*:not(#puntos):not(header):not(.wa-float):not(.chat-float):not(.chat-box):not(.emblema){position:relative;z-index:1}
+.emblema{position:fixed;right:10px;bottom:156px;width:110px;z-index:19;background:none;border:0;padding:0;cursor:pointer;text-align:center;font:inherit;transition:transform .2s}
+.emblema:hover{transform:scale(1.06)}
+.emblema canvas{width:110px;height:110px;display:block}
+.emblema span{display:block;margin-top:-8px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.3px}
+@media(max-width:760px){.emblema{width:76px;right:4px;bottom:150px}.emblema canvas{width:76px;height:76px}.emblema span{font-size:9.5px;margin-top:-6px}}
 </style>
 </head>
 <body>
@@ -377,6 +382,7 @@ body>*:not(#puntos):not(header):not(.wa-float):not(.chat-float):not(.chat-box){p
   <a href="privacidad.html">Política de privacidad</a>
 </footer>
 
+<button class="emblema" type="button" onclick="abrirChat()" aria-label="Sinergia resuelve las tareas que te caen. Abrir el chat" title="A vos te caen las tareas, Sinergia las resuelve"><canvas id="emblema-cv"></canvas><span>Lo resolvemos</span></button>
 <a class="wa-float" href="https://wa.me/5493516760000?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20Sinergia%20y%20quiero%20contarles%20mi%20idea" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>
 </a>
@@ -620,6 +626,89 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
   let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{armar(); if(quieto) requestAnimationFrame(cuadro);},200);});
   document.addEventListener('visibilitychange',()=>{run=!document.hidden; if(run&&!quieto) requestAnimationFrame(cuadro);});
   armar(); requestAnimationFrame(cuadro);
+})();
+</script>
+<script>
+/* (Claude) Emblema de Sinergia: al cerebro le caen tareas (puntitos) y el muñequito (Sinergia) las va resolviendo. */
+(function(){
+  const cv=document.getElementById('emblema-cv'); if(!cv||!cv.getContext) return;
+  const ctx=cv.getContext('2d');
+  const quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S=120; let dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=S*dpr; cv.height=S*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const C1=[34,216,245],C2=[139,92,246];
+  const col=(k,a)=>'rgba('+C1.map((c,i)=>Math.round(c+(C2[i]-c)*k)).join(',')+','+a+')';
+  // cerebro de perfil (Path2D)
+  const CB=new Path2D('M30,68 C22,60 24,46 34,42 C34,32 46,27 53,31 C57,23 71,23 75,30 C83,26 95,32 94,42 C103,46 103,60 95,65 C97,73 88,79 80,75 C78,81 70,83 66,79 L65,90 C64,92 59,92 58,90 L59,78 C51,81 40,79 38,73 C32,75 27,73 30,68 Z');
+  const PL=new Path2D('M66,79 C74,80 80,78 82,74');
+  const dentro=(x,y)=>ctx.isPointInPath(CB,x*dpr,y*dpr);
+  let tareas=[], chispas=[], ult=0, t=0;
+  const yo={x:64,y:66,vx:0,dir:1,obj:null,paso:0,festejo:0};
+  function nueva(){
+    const a=Math.random()*Math.PI*2, d=70;
+    let tx,ty,n=0; do{ tx=36+Math.random()*56; ty=36+Math.random()*36; n++; }while(!dentro(tx,ty)&&n<60);
+    tareas.push({x:63+Math.cos(a)*d, y:58+Math.sin(a)*d, tx, ty, k:Math.random(), llego:false, v:0.010+Math.random()*0.008, p:0});
+  }
+  function cerebro(){
+    ctx.save();
+    const g=ctx.createLinearGradient(25,25,100,90); g.addColorStop(0,'#071433'); g.addColorStop(1,'#120c35');
+    ctx.fillStyle=g; ctx.fill(CB);
+    const b=ctx.createLinearGradient(25,30,100,85); b.addColorStop(0,col(0,1)); b.addColorStop(1,col(1,1));
+    ctx.strokeStyle=b; ctx.lineWidth=2; ctx.lineJoin='round'; ctx.stroke(CB);
+    ctx.strokeStyle=col(0.5,0.38); ctx.lineWidth=1.2; ctx.lineCap='round';
+    const surcos=['M36,55 C44,52 50,56 56,52','M42,40 C48,44 46,50 52,48','M58,32 C58,40 64,42 62,50','M72,30 C70,38 76,40 74,47','M86,38 C82,44 88,48 84,54','M60,58 C68,54 76,60 86,56','M44,66 C50,62 56,68 62,64','M70,66 C76,64 80,68 88,64','M93,50 C89,54 93,58 90,62'];
+    for(const d of surcos) ctx.stroke(new Path2D(d));
+    ctx.strokeStyle=col(0.8,0.5); ctx.stroke(PL);
+    ctx.restore();
+  }
+  function muneco(){
+    const {x,y}=yo, a=Math.sin(yo.paso)*3, arr=yo.festejo>0;
+    ctx.save(); ctx.strokeStyle='#ffffff'; ctx.fillStyle='#ffffff'; ctx.lineWidth=1.8; ctx.lineCap='round';
+    ctx.beginPath(); ctx.arc(x,y-11,3.2,0,7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x,y-7.5); ctx.lineTo(x,y+1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x,y+1); ctx.lineTo(x-3-a*0.4,y+7); ctx.moveTo(x,y+1); ctx.lineTo(x+3+a*0.4,y+7); ctx.stroke();
+    ctx.beginPath();
+    if(arr){ ctx.moveTo(x,y-5); ctx.lineTo(x-4.5,y-10); ctx.moveTo(x,y-5); ctx.lineTo(x+4.5,y-10); }
+    else { ctx.moveTo(x,y-5); ctx.lineTo(x-4,y-2+a*0.5); ctx.moveTo(x,y-5); ctx.lineTo(x+4.5*yo.dir,y-4-a*0.3); }
+    ctx.stroke(); ctx.restore();
+  }
+  function cuadro(now){
+    const dt=Math.min(50,now-(ult||now)); ult=now; t+=dt/1000;
+    if(Math.random()<dt/650 && tareas.length<7) nueva();
+    ctx.clearRect(0,0,S,S);
+    // halo
+    const h=ctx.createRadialGradient(63,58,10,63,58,60); h.addColorStop(0,'rgba(34,216,245,0.12)'); h.addColorStop(1,'rgba(34,216,245,0)');
+    ctx.fillStyle=h; ctx.beginPath(); ctx.arc(63,58,60,0,7); ctx.fill();
+    cerebro();
+    // tareas que caen
+    for(const p of tareas){
+      if(!p.llego){ p.p=Math.min(1,p.p+p.v*dt/16); const e=1-Math.pow(1-p.p,3); p.cx=p.x+(p.tx-p.x)*e; p.cy=p.y+(p.ty-p.y)*e; if(p.p>=1)p.llego=true; }
+      else { p.cx=p.tx; p.cy=p.ty+Math.sin(t*4+p.k*6)*0.6; }
+      ctx.beginPath(); ctx.fillStyle=col(p.k,0.95); ctx.arc(p.cx,p.cy,2.3,0,7); ctx.fill();
+      ctx.beginPath(); ctx.fillStyle=col(p.k,0.18); ctx.arc(p.cx,p.cy,5,0,7); ctx.fill();
+    }
+    // el muñequito va a la tarea que llegó y la resuelve
+    if(!yo.obj||!tareas.includes(yo.obj)){ const lis=tareas.filter(p=>p.llego); yo.obj=lis.sort((a,b)=>Math.hypot(a.tx-yo.x,a.ty-yo.y)-Math.hypot(b.tx-yo.x,b.ty-yo.y))[0]||null; }
+    if(yo.festejo>0) yo.festejo-=dt;
+    else if(yo.obj){
+      const dx=yo.obj.tx-yo.x, dy=(yo.obj.ty+6)-yo.y, d=Math.hypot(dx,dy), sp=0.045*dt;
+      if(d<3){ chispas.push({x:yo.obj.tx,y:yo.obj.ty,v:0,k:yo.obj.k}); tareas=tareas.filter(p=>p!==yo.obj); yo.obj=null; yo.festejo=260; }
+      else { yo.x+=dx/d*Math.min(sp,d); yo.y+=dy/d*Math.min(sp,d); yo.dir=dx>=0?1:-1; yo.paso+=dt*0.025; }
+    }
+    // chispa + tilde cuando se resuelve
+    for(const c of chispas){ c.v+=dt/420;
+      ctx.save(); ctx.globalAlpha=Math.max(0,1-c.v);
+      ctx.strokeStyle=col(c.k,1); ctx.lineWidth=1.4;
+      for(let i=0;i<6;i++){const a=i*Math.PI/3; ctx.beginPath(); ctx.moveTo(c.x+Math.cos(a)*3*(1+c.v*2),c.y+Math.sin(a)*3*(1+c.v*2)); ctx.lineTo(c.x+Math.cos(a)*6*(1+c.v*2),c.y+Math.sin(a)*6*(1+c.v*2)); ctx.stroke();}
+      ctx.strokeStyle='#34d399'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(c.x-3,c.y-8-c.v*6); ctx.lineTo(c.x-1,c.y-6-c.v*6); ctx.lineTo(c.x+3,c.y-11-c.v*6); ctx.stroke();
+      ctx.restore(); }
+    chispas=chispas.filter(c=>c.v<1);
+    muneco();
+    if(!quieto && !document.hidden) requestAnimationFrame(cuadro);
+  }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!quieto){ult=0;requestAnimationFrame(cuadro);} });
+  if(quieto){ for(let i=0;i<4;i++){nueva(); tareas[i].p=1; tareas[i].llego=true;} }
+  requestAnimationFrame(cuadro);
 })();
 </script>
 </body>
