@@ -597,7 +597,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
     capas=CAPAS.map((c,ci)=>{const n=Math.round(total*(ci===1?0.4:0.3));return{...c,pts:Array.from({length:n},()=>{
       const grande=Math.random()<0.19; const col=color();
       return{x:Math.random()*W,y:Math.random()*H*1.3,col,r:(grande?2.2+Math.random()*1.8:0.7+Math.random()*1.3)*(0.6+c.z*0.5),grande,
-        dx:(Math.random()-.5)*0.62,dy:(Math.random()-.5)*0.44,f:Math.random()*6.28,fs:0.5+Math.random()*1.5,spr:brillo(col)};})};});
+        dx:(Math.random()-.5)*1.86,dy:(Math.random()-.5)*1.32,f:Math.random()*6.28,fs:0.5+Math.random()*1.5,spr:brillo(col)};})};});
   }
   function cuadro(now){
     if(!run) return;
@@ -606,7 +606,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
     for(const c of capas){
       const pos=[];
       for(const p of c.pts){
-        if(!quieto){p.x+=p.dx+Math.sin(t*0.8+p.f)*0.22; p.y+=p.dy+Math.cos(t*0.7+p.f)*0.15;}
+        if(!quieto){p.x+=p.dx+Math.sin(t*0.8+p.f)*0.66; p.y+=p.dy+Math.cos(t*0.7+p.f)*0.45;}
         if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20;
         let y=(p.y-sy*c.z*0.85)%alto; if(y<0)y+=alto; y-=H*0.15;
         pos.push([p.x,y,p]);
