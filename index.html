@@ -577,49 +577,60 @@ new IntersectionObserver(e=>document.body.classList.toggle('cta-vis',e[0].isInte
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}
 </script>
 <script>
-/* (Claude) Fondo de puntos de Sinergia: se mueven al scrollear, en compu y celular. */
+/* (Claude) Fondo de puntos de Sinergia: la misma red del logo (puntos, líneas y colores) en toda la pantalla; se mueve al scrollear. */
 (function(){
   const cv=document.getElementById('puntos'); if(!cv||!cv.getContext) return;
   const ctx=cv.getContext('2d');
   const quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,dpr=1,pts=[],sy=window.scrollY,vel=0,ult=sy,t0=performance.now(),run=true;
-  const C1=[34,216,245],C2=[139,92,246];
-  function mezcla(k){return C1.map((c,i)=>Math.round(c+(C2[i]-c)*k)).join(',');}
+  // colores tomados del logo (con su peso)
+  const PAL=[[[63,210,240],34],[[132,208,231],20],[[188,244,239],8],[[91,140,240],12],[[139,108,242],9],[[196,139,242],6],[[246,197,107],7],[[232,246,255],4]];
+  const TOT=PAL.reduce((a,p)=>a+p[1],0);
+  const color=()=>{let r=Math.random()*TOT;for(const p of PAL){if((r-=p[1])<0)return p[0];}return PAL[0][0];};
+  const sprites=new Map();
+  function brillo(c){const k=c.join(',');if(sprites.has(k))return sprites.get(k);const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba('+k+',0.9)');g.addColorStop(0.18,'rgba('+k+',0.55)');g.addColorStop(0.45,'rgba('+k+',0.12)');g.addColorStop(1,'rgba('+k+',0)');x.fillStyle=g;x.fillRect(0,0,64,64);sprites.set(k,o);return o;}
+  let W=0,H=0,dpr=1,capas=[],sy=window.scrollY,t0=performance.now(),run=true;
+  const CAPAS=[{z:0.25,a:0.5},{z:0.55,a:0.8},{z:0.95,a:1}];
   function armar(){
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    W=innerWidth; H=innerHeight;
+    dpr=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
     cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.round(Math.min(W<700?42:90, (W*H)/(W<700?9000:14000)));
-    pts=Array.from({length:n},()=>{const z=0.25+Math.random()*0.95;return{
-      x:Math.random()*W, y:Math.random()*H*1.2, z,
-      r:0.7+z*1.7, k:Math.random(), dx:(Math.random()-.5)*0.12, dy:(Math.random()-.5)*0.08,
-      f:Math.random()*Math.PI*2, fs:0.6+Math.random()*1.4 }});
+    const movil=W<700, total=Math.round(Math.min(movil?190:360,(W*H)/(movil?1700:3200)));
+    capas=CAPAS.map((c,ci)=>{const n=Math.round(total*(ci===1?0.4:0.3));return{...c,pts:Array.from({length:n},()=>{
+      const grande=Math.random()<0.16; const col=color();
+      return{x:Math.random()*W,y:Math.random()*H*1.3,col,r:(grande?2.2+Math.random()*1.8:0.7+Math.random()*1.3)*(0.6+c.z*0.5),grande,
+        dx:(Math.random()-.5)*0.10,dy:(Math.random()-.5)*0.07,f:Math.random()*6.28,fs:0.5+Math.random()*1.5,spr:brillo(col)};})};});
   }
   function cuadro(now){
     if(!run) return;
-    const t=(now-t0)/1000;
-    vel+= (sy-ult-vel)*0.18; ult=sy;
-    ctx.clearRect(0,0,W,H);
-    const alto=H*1.2, pos=[];
-    for(const p of pts){
-      if(!quieto){ p.x+=p.dx + Math.sin(t*0.3+p.f)*0.04; p.y+=p.dy; }
-      if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;
-      let y=(p.y - sy*p.z*0.45) % alto; if(y<0)y+=alto; y-=H*0.1;
-      const x=p.x + (quieto?0: Math.sin(t*0.5+p.f)*6*p.z) + vel*p.z*0.08*Math.sin(p.f);
-      const brillo=0.35+0.35*(0.5+0.5*Math.sin(t*p.fs+p.f));
-      pos.push([x,y,p]);
-      ctx.beginPath(); ctx.fillStyle='rgba('+mezcla(p.k)+','+(brillo*(0.45+p.z*0.45)).toFixed(3)+')';
-      ctx.arc(x,y,p.r,0,Math.PI*2); ctx.fill();
-      if(p.z>0.9){ ctx.beginPath(); ctx.fillStyle='rgba('+mezcla(p.k)+',0.06)'; ctx.arc(x,y,p.r*4,0,Math.PI*2); ctx.fill(); }
+    const t=(now-t0)/1000; ctx.clearRect(0,0,W,H);
+    const alto=H*1.3, lim=W<700?72:100;
+    for(const c of capas){
+      const pos=[];
+      for(const p of c.pts){
+        if(!quieto){p.x+=p.dx+Math.sin(t*0.3+p.f)*0.03; p.y+=p.dy;}
+        if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20;
+        let y=(p.y-sy*c.z*0.5)%alto; if(y<0)y+=alto; y-=H*0.15;
+        pos.push([p.x,y,p]);
+      }
+      // red: cada punto se une con sus vecinos cercanos (como el logo)
+      for(let i=0;i<pos.length;i++){
+        const A=pos[i]; let unidos=0;
+        for(let j=i+1;j<pos.length&&unidos<6;j++){
+          const B=pos[j], d=Math.hypot(A[0]-B[0],A[1]-B[1]);
+          if(d<lim){ unidos++;
+            const k=1-d/lim, g=ctx.createLinearGradient(A[0],A[1],B[0],B[1]);
+            g.addColorStop(0,'rgba('+A[2].col.join(',')+','+(k*0.6*c.a).toFixed(3)+')');
+            g.addColorStop(1,'rgba('+B[2].col.join(',')+','+(k*0.6*c.a).toFixed(3)+')');
+            ctx.strokeStyle=g; ctx.lineWidth=(0.35+k*0.9)*(0.6+c.z*0.5);
+            ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+          }
+        }
+      }
+      for(const [x,y,p] of pos){
+        const tw=0.55+0.45*Math.sin(t*p.fs+p.f);
+        if(p.grande||p.r>1.6){ const s=p.r*7*(0.85+tw*0.3); ctx.globalAlpha=c.a*(0.6+tw*0.4); ctx.drawImage(p.spr,x-s/2,y-s/2,s,s); ctx.globalAlpha=1; }
+        ctx.beginPath(); ctx.fillStyle='rgba('+p.col.join(',')+','+(c.a*(0.55+tw*0.45)).toFixed(3)+')'; ctx.arc(x,y,p.r,0,6.283); ctx.fill();
+      }
     }
-    const lim=W<700?95:130;
-    ctx.lineWidth=0.6;
-    for(let i=0;i<pos.length;i++){ for(let j=i+1;j<pos.length;j++){
-      const a=pos[i],b=pos[j], ddx=a[0]-b[0], ddy=a[1]-b[1], d=Math.hypot(ddx,ddy);
-      if(d<lim && Math.abs(a[2].z-b[2].z)<0.35){
-        ctx.strokeStyle='rgba('+mezcla((a[2].k+b[2].k)/2)+','+((1-d/lim)*0.18).toFixed(3)+')';
-        ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
-      }}}
     if(!quieto) requestAnimationFrame(cuadro);
   }
   addEventListener('scroll',()=>{sy=window.scrollY; if(quieto) requestAnimationFrame(cuadro);},{passive:true});
