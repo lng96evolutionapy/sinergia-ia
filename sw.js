@@ -1,4 +1,4 @@
-const CACHE = "sinergia-v6";
+const CACHE = "sinergia-v7";
 const ARCHIVOS = [
   "./",
   "index.html",
